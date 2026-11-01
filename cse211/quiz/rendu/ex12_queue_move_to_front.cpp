@@ -15,7 +15,7 @@ bool Queue::moveToFront(QueueItemType value)
 		return true; // zaten en onde
 	prev->next = curr->next; // value degerli curr u kopar
 	if(curr == backPtr)
-		backPtr = prev; //backpntr guncelle eger kopardigimiz ise
+		backPtr = prev; //backpntr guncelle eger kopardigimiz ise`
 	curr->next = frontPtr;
 	frontPtr = curr; //frontu guncelle
 	return true;

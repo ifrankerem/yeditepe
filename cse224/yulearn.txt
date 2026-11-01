@@ -1,0 +1,5 @@
+2 bit multiplier: https://www.edaplayground.com/x/Wg8L 
+
+Dataflow Model of Full Adder: https://www.edaplayground.com/x/Ly7P 
+
+Behavioral Model of Full Adder: https://edaplayground.com/x/qVq5
