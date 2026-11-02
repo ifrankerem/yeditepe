@@ -1,0 +1,38 @@
+Assignment name  : ex33_lunch_line
+Expected file    : rendu/ex33_lunch_line.cpp
+Level            : 7c (LeetCode style queue problems)
+--------------------------------------------------------------------------------
+
+(LeetCode 1700 "Number of Students Unable to Eat Lunch")
+
+Students stand in a queue. Sandwiches are in a stack. A sandwich is 0
+(round) or 1 (square), and each student wants 0 or 1.
+
+Each step: the student at the front looks at the TOP sandwich.
+- Same type: they take it and leave the queue, the sandwich is popped.
+- Different: they go to the back of the queue.
+It stops when nobody in the queue wants the top sandwich.
+
+Start your file with:
+
+    #include "../include/tqueue.h"
+    #include "../include/tstack.h"
+
+Write this function:
+
+    int countHungry(const int students[], const int sandwiches[], int n);
+
+students[0] is the FRONT of the queue. sandwiches[0] is the TOP of the
+stack. Both arrays have n items. Return how many students do not eat.
+
+- Use a Queue<int> for the students and a Stack<int> for the sandwiches.
+  (Careful when you push the sandwiches: sandwiches[0] must end up on top.)
+- When does it stop? If every student in the queue passed the top sandwich
+  once without taking it, nobody will ever take it.
+- n can be 0.
+
+Examples:
+
+    students {1 1 0 0},     sandwiches {0 1 0 1}       -> 0
+    students {1 1 1 0 0 1}, sandwiches {1 0 0 0 1 1}   -> 3
+    students {0 0 0},       sandwiches {1 0 0}         -> 3

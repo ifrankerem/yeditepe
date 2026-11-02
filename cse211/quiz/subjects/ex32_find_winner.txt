@@ -1,0 +1,32 @@
+Assignment name  : ex32_find_winner
+Expected file    : rendu/ex32_find_winner.cpp
+Level            : 7c (LeetCode style queue problems)
+--------------------------------------------------------------------------------
+
+(LeetCode 1823 "Find the Winner of the Circular Game", the Josephus problem)
+
+n friends sit in a circle, numbered 1 .. n. Start at friend 1 and count k
+friends clockwise, counting the friend you start at. The friend you land on
+leaves the circle. Then start counting again from the friend right after
+the one who left. The last friend who stays wins.
+
+Start your file with:
+
+    #include "../include/tqueue.h"
+
+Write this function:
+
+    int findWinner(int n, int k);
+
+Return the number of the winner.
+
+- Solve it with a Queue<int>: the front of the queue is where you count
+  from. "Count one friend" = move the front to the back.
+- n >= 1, k >= 1. k can be bigger than n.
+
+Examples:
+
+    n 5, k 2   -> 3      (2, 4, 1, 5 leave, 3 wins)
+    n 6, k 5   -> 1
+    n 1, k 3   -> 1
+    n 7, k 1   -> 7

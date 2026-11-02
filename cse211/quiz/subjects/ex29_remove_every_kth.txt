@@ -1,0 +1,32 @@
+Assignment name  : ex29_remove_every_kth
+Expected file    : rendu/ex29_remove_every_kth.cpp
+Level            : 7b (lab 3 guess, lab style: template queue)
+--------------------------------------------------------------------------------
+
+A template Queue is given in include/tqueue.h. Start your file with:
+
+    #include "../include/tqueue.h"
+
+Write this function (NOT a member):
+
+    template <class T>
+    int removeEveryKth(Queue<T>& q, int k);
+
+Count the items from the front: 1, 2, 3, ... Remove every item whose
+position is a multiple of k (the k-th, 2k-th, 3k-th, ...). Return how many
+items you removed. The items that stay keep their order.
+
+- Use only the public operations (enqueue, dequeue, getFront, isEmpty).
+- A helper Queue is allowed, but try without one. Hint: you do not know the
+  size, so count it first by cycling the whole queue once (dequeue then
+  enqueue each item), then cycle it again and skip the items you want to drop.
+- k <= 0: nothing changes, return 0.
+- k 1 removes everything. k bigger than the size removes nothing.
+
+Examples (front is on the left):
+
+    [1 2 3 4 5 6 7], k 3   -> returns 2, [1 2 4 5 7]
+    [1 2 3 4 5 6],   k 2   -> returns 3, [1 3 5]
+    [1 2 3],         k 1   -> returns 3, []
+    [1 2 3],         k 5   -> returns 0, [1 2 3]
+    [],              k 2   -> returns 0, []

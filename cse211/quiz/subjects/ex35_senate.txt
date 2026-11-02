@@ -1,0 +1,39 @@
+Assignment name  : ex35_senate
+Expected file    : rendu/ex35_senate.cpp
+Level            : 7c (LeetCode style queue problems)
+--------------------------------------------------------------------------------
+
+(LeetCode 649 "Dota2 Senate", a bit harder: two queues)
+
+A senate has senators from two parties: 'R' (Radiant) and 'D' (Dire).
+They vote in rounds, in the order of the string. In their turn, a senator
+who is still in the game bans ONE senator of the other party: the next one
+who would vote after them (wrapping around to the start). A banned senator
+is out for the rest of the game. Rounds repeat until only one party is
+left, and that party wins. Every senator plays smart: banning the next
+opponent is always the best move.
+
+Start your file with:
+
+    #include <string>
+    #include "../include/tqueue.h"
+
+Write this function:
+
+    std::string predictVictory(const std::string& senate);
+
+Return "Radiant" or "Dire".
+
+- Use two Queue<int>, one per party, holding each senator's turn number
+  (start with their index in the string).
+- Hint: compare the two fronts. The smaller turn number votes first and
+  bans the other front. The winner comes back for the next round: enqueue
+  them again with turn number + senate.size().
+- senate is not empty and contains only 'R' and 'D'.
+
+Examples:
+
+    "RD"     -> "Radiant"
+    "RDD"    -> "Dire"
+    "DDRRR"  -> "Dire"
+    "R"      -> "Radiant"

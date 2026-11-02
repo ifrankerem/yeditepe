@@ -1,0 +1,30 @@
+Assignment name  : ex34_binary_numbers
+Expected file    : rendu/ex34_binary_numbers.cpp
+Level            : 7c (LeetCode style queue problems)
+--------------------------------------------------------------------------------
+
+(a classic queue warm-up: "generate binary numbers from 1 to n")
+
+Start your file with:
+
+    #include <string>
+    #include "../include/tqueue.h"
+
+Write this function:
+
+    std::string binaryNumbers(int n);
+
+Return the binary forms of 1, 2, ..., n, separated by ONE space, with no
+space at the end.
+
+- Solve it with a Queue<std::string>, without converting numbers to binary
+  by hand (no % 2 / 2). Hint: start with "1" in the queue. Every time you
+  take a string s from the front, s is the next number, and s + "0" and
+  s + "1" are numbers that come later.
+- n <= 0: return "".
+
+Examples:
+
+    n 5  -> "1 10 11 100 101"
+    n 1  -> "1"
+    n 0  -> ""

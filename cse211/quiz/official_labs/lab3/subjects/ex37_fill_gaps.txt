@@ -1,0 +1,33 @@
+Assignment name  : ex37_fill_gaps
+Expected file    : rendu/ex37_fill_gaps.cpp
+Level            : 7d (3 November lab: template queue)
+--------------------------------------------------------------------------------
+
+A template Queue is given in include/tqueue.h. Start your file with:
+
+    #include "../include/tqueue.h"
+
+Write this function (NOT a member):
+
+    void fillGaps(Queue<int>& q);
+
+q is sorted from small (front) to big (back), with no repeated numbers.
+Fill the gaps: after the call q holds every integer from its first item to
+its last item, in order.
+
+- Change only q. You may NOT create any other Queue, Stack, array, pointer
+  or new. int variables are fine.
+- Use only the public operations (enqueue, dequeue, getFront, isEmpty,
+  size). size() returns how many items the queue has.
+- Hint: q.size() at the start tells you how many ORIGINAL items to take
+  from the front. Every number you put back goes to the back, behind the
+  originals that are still waiting.
+- Empty queue or one item: nothing changes.
+
+Examples (front is on the left):
+
+    [1 3 5 7 11]  -> [1 2 3 4 5 6 7 8 9 10 11]
+    [2 6]         -> [2 3 4 5 6]
+    [1 2 3]       -> [1 2 3]
+    [4]           -> [4]
+    []            -> []

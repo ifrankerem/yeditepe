@@ -18,3 +18,20 @@ define pstack
   end
   printf "]\n"
 end
+
+# pqueue            print this queue (inside a member function), front first
+# pqueue <queue>    print any queue variable, e.g. pqueue first_part
+define pqueue
+  if $argc == 0
+    set $n = frontPtr
+  else
+    set $n = $arg0.frontPtr
+  end
+  printf "front ["
+  while $n != 0
+    output $n->item
+    printf " "
+    set $n = $n->next
+  end
+  printf "]\n"
+end

@@ -1,4 +1,4 @@
-// Helpers for ex18 .. ex20 and ex22: build and print a template Queue (front first).
+// Helpers for ex18 .. ex20, ex22 and ex28 .. ex30: build and print a template Queue (front first).
 #ifndef TQ_HELPERS_H
 #define TQ_HELPERS_H
 

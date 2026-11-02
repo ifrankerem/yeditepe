@@ -1,0 +1,30 @@
+Assignment name  : ex31_ticket_time
+Expected file    : rendu/ex31_ticket_time.cpp
+Level            : 7c (LeetCode style queue problems)
+--------------------------------------------------------------------------------
+
+(LeetCode 2073 "Time Needed to Buy Tickets")
+
+n people stand in a line to buy tickets. Person i wants tickets[i] tickets.
+Buying one ticket takes 1 second. After buying ONE ticket, a person goes to
+the BACK of the line if they still need more, or leaves if they are done.
+
+Start your file with:
+
+    #include "../include/tqueue.h"
+
+Write this function:
+
+    int timeToBuy(const int tickets[], int n, int k);
+
+Return how many seconds pass until person k (0-based) has ALL their tickets.
+
+- Solve it with a Queue<int> (simulate the line, for example enqueue the
+  person indices). Do not change tickets[]: copy the counts if you need to.
+- n >= 1, 0 <= k < n, every tickets[i] >= 1.
+
+Examples:
+
+    tickets {2 3 2}, k 2    -> 6
+    tickets {5 1 1 1}, k 0  -> 8
+    tickets {7}, k 0        -> 7

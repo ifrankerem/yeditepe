@@ -1,0 +1,35 @@
+Assignment name  : ex30_queue_palindrome
+Expected file    : rendu/ex30_queue_palindrome.cpp
+Level            : 7b (lab 3 guess, lab style: template queue)
+--------------------------------------------------------------------------------
+
+A template Queue (include/tqueue.h) and a template Stack (include/tstack.h)
+are given. Start your file with:
+
+    #include "../include/tqueue.h"
+    #include "../include/tstack.h"
+
+Write this member function (already declared in the Queue class):
+
+    template <class T>
+    bool Queue<T>::isPalindrome();
+
+It returns true if the queue reads the same from front to back and from
+back to front.
+
+- Do not touch frontPtr or backPtr: use only enqueue, dequeue, getFront and
+  isEmpty on this queue (helper Stacks and Queues are allowed). The grader
+  rejects the file if it contains frontPtr or backPtr.
+- When you return, the queue must be exactly as it was, also when you
+  return false (the grader checks).
+- Empty queue or one item: true.
+- This is ex17_stack_palindrome for a queue. A queue gives the items in the
+  same order, a stack gives them reversed.
+
+Examples (front is on the left):
+
+    [1 2 3 2 1]  -> true
+    [1 2 2 1]    -> true
+    [1 2 3]      -> false
+    [r a d a r]  -> true   (Queue<char>)
+    []           -> true

@@ -1,0 +1,31 @@
+Assignment name  : ex36_queue_union
+Expected file    : rendu/ex36_queue_union.cpp
+Level            : 7d (3 November lab: template queue)
+--------------------------------------------------------------------------------
+
+A template Queue is given in include/tqueue.h. Start your file with:
+
+    #include "../include/tqueue.h"
+
+Write this function (NOT a member):
+
+    Queue<char> uniqueUnion(Queue<char>& a, Queue<char>& b);
+
+Return a NEW queue that holds every character that appears in a or in b,
+each one only ONCE. Order: first appearance, a first, then b.
+
+- The ONLY queue you may create is the result queue. No other Queue, no
+  Stack, no array, no pointer, no new. int variables are fine.
+- Use only the public operations (enqueue, dequeue, getFront, isEmpty,
+  size). size() returns how many items the queue has. You cannot see the
+  back of a queue.
+- a and b may be changed or emptied, they do not need to stay the same.
+- Hint: to check if c is already in result, cycle result once (dequeue,
+  compare, enqueue) result.size() times.
+
+Examples (front is on the left):
+
+    a [a b c],   b [b c d]   -> [a b c d]
+    a [a a b],   b [b c]     -> [a b c]
+    a [],        b [x y x]   -> [x y]
+    a [],        b []        -> []
