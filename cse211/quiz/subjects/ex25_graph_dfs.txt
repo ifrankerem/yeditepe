@@ -1,0 +1,34 @@
+Assignment name  : ex25_graph_dfs
+Expected file    : rendu/ex25_graph_dfs.cpp
+Level            : 8 (graphs, not taught yet)
+--------------------------------------------------------------------------------
+
+A Graph stored as an adjacency matrix is given in include/graph.h
+(slides 14-17). Vertices are 0 .. n-1, adj[u][v] == 1 means an edge u -> v.
+For an undirected graph addEdge sets both adj[u][v] and adj[v][u].
+Start your file with:
+
+    #include <string>
+    #include "../include/tstack.h"
+    #include "../include/graph.h"
+
+Write this member function (already declared in the class):
+
+    std::string Graph::dfs(int start) const;
+
+Depth-first traversal from start, ITERATIVE with Stack<int> (slide 28).
+Same output format as ex24: "0 1 2", one space between, none at the ends.
+
+- Slide 28: push start, mark and visit it. While the stack is not empty:
+  look at the top. If it has no unvisited neighbor, pop it (back up).
+  Otherwise take its SMALLEST unvisited neighbor u: mark, visit, push u.
+- Smallest first makes the answer unique (same as the recursive version
+  from slide 27).
+
+Examples:
+
+    slide 8 graph (0-1 0-2 0-3 1-4 2-3 3-4), dfs(0)  -> "0 1 4 3 2"
+
+    0 - 1 - 2 - 3
+    |   |       |       dfs(0) -> "0 1 2 3 7 6 5 4"
+    4 - 5 - 6 - 7       dfs(5) -> "5 1 0 4 2 3 7 6"

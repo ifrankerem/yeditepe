@@ -1,0 +1,37 @@
+Assignment name  : ex24_graph_bfs
+Expected file    : rendu/ex24_graph_bfs.cpp
+Level            : 8 (graphs, not taught yet)
+--------------------------------------------------------------------------------
+
+A Graph stored as an adjacency matrix is given in include/graph.h
+(slides 14-17). Vertices are 0 .. n-1, adj[u][v] == 1 means an edge u -> v.
+For an undirected graph addEdge sets both adj[u][v] and adj[v][u].
+Start your file with:
+
+    #include <string>
+    #include "../include/tqueue.h"
+    #include "../include/graph.h"
+
+Write this member function (already declared in the class):
+
+    std::string Graph::bfs(int start) const;
+
+Breadth-first traversal from start (slide 33), using Queue<int>. Return the
+visit order as a string: vertices separated by ONE space, no space at the
+start or end ("0 1 2", not "0 1 2 ").
+
+- Slide 33: mark start, enqueue it. While the queue is not empty: dequeue w,
+  visit it, then enqueue and mark every unvisited u adjacent to w.
+- Check the neighbors u in increasing order (0, 1, 2, ...), so the answer
+  is unique.
+- Mark a vertex when you ENQUEUE it, not when you dequeue it, otherwise the
+  same vertex enters the queue twice.
+- Only vertices reachable from start appear.
+
+Examples:
+
+    slide 8 graph (0-1 0-2 0-3 1-4 2-3 3-4), bfs(0)  -> "0 1 2 3 4"
+
+    0 - 1 - 2 - 3
+    |   |       |       bfs(0) -> "0 1 4 2 5 3 6 7"
+    4 - 5 - 6 - 7       bfs(5) -> "5 1 4 6 0 2 7 3"

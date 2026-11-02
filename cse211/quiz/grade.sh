@@ -24,6 +24,16 @@ EXERCISES=(
     ex15_sorted_insert
     ex16_count_unique
     ex17_stack_palindrome
+    ex18_queue_rotate
+    ex19_interleave
+    ex20_reverse_first_k
+    ex21_circular_list_queue
+    ex22_same_halves
+    ex23_graph_degree
+    ex24_graph_bfs
+    ex25_graph_dfs
+    ex26_graph_components
+    ex27_topo_sort
 )
 FORBIDDEN='#include *<(stack|queue|list|forward_list|vector|deque|array|algorithm|set|map)>'
 

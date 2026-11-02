@@ -1,0 +1,29 @@
+Assignment name  : ex19_interleave
+Expected file    : rendu/ex19_interleave.cpp
+Level            : 7 (lab 3 guess: queues)
+--------------------------------------------------------------------------------
+
+A template Queue is given in include/tqueue.h. Start your file with:
+
+    #include "../include/tqueue.h"
+
+Write this function (NOT a member):
+
+    template <class T>
+    void interleave(Queue<T>& q);
+
+Split q into a first half and a second half, then mix them: one from the
+first half, one from the second half, one from the first, ...
+
+- Use only isEmpty, enqueue, dequeue, getFront (helper queues are allowed).
+- You do not know the size: count it first (you may dequeue and enqueue
+  every item once to count, the order stays the same).
+- Odd size: the first half gets the extra item, so it ends the result.
+
+Examples (front is on the left):
+
+    [1 2 3 4 5 6]  -> [1 4 2 5 3 6]
+    [1 2 3 4 5]    -> [1 4 2 5 3]     (halves [1 2 3] and [4 5])
+    [7 8]          -> [7 8]
+    [7]            -> [7]
+    []             -> []

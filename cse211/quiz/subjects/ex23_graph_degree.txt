@@ -1,0 +1,29 @@
+Assignment name  : ex23_graph_degree
+Expected file    : rendu/ex23_graph_degree.cpp
+Level            : 8 (graphs, not taught yet)
+--------------------------------------------------------------------------------
+
+A Graph stored as an adjacency matrix is given in include/graph.h
+(slides 14-17). Vertices are 0 .. n-1, adj[u][v] == 1 means an edge u -> v.
+For an undirected graph addEdge sets both adj[u][v] and adj[v][u].
+Start your file with:
+
+    #include "../include/graph.h"
+
+Write these two member functions (already declared in the class):
+
+    int Graph::degree(int v) const;
+    int Graph::inDegree(int v) const;
+
+degree(v):   how many edges LEAVE v   (count the 1s in ROW v).
+inDegree(v): how many edges ENTER v   (count the 1s in COLUMN v).
+
+- Undirected graph: the matrix is symmetric, so both give the number of
+  neighbors of v.
+- Only look at the first n rows / columns, not all MAX_VERTICES.
+
+Examples (slide 12 graph, directed: 0->1 0->3 1->4 3->4 2->0 3->2):
+
+    degree(0) -> 2      inDegree(0) -> 1
+    degree(4) -> 0      inDegree(4) -> 2
+    degree(3) -> 2      inDegree(3) -> 1

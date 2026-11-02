@@ -1,0 +1,31 @@
+Assignment name  : ex26_graph_components
+Expected file    : rendu/ex26_graph_components.cpp
+Level            : 8 (graphs, not taught yet)
+--------------------------------------------------------------------------------
+
+A Graph stored as an adjacency matrix is given in include/graph.h
+(slides 14-17). Vertices are 0 .. n-1, adj[u][v] == 1 means an edge u -> v.
+For an undirected graph addEdge sets both adj[u][v] and adj[v][u].
+Start your file with:
+
+    #include "../include/graph.h"
+
+(add tqueue.h or tstack.h if you want them)
+
+Write this member function (already declared in the class):
+
+    int Graph::countComponents() const;
+
+The graph is UNDIRECTED. Return how many connected components it has
+(slide 24: a component is what one traversal reaches).
+
+- Idea: keep ONE visited array. For every vertex that is still unvisited,
+  start a BFS or DFS from it and add 1 to the count.
+- A vertex with no edges is a component alone.
+- A connected graph (slide 9) returns 1.
+
+Examples:
+
+    n 6, edges 0-1 2-3 3-4      -> 3      ({0 1} {2 3 4} {5})
+    slide 8 graph               -> 1
+    n 4, no edges               -> 4

@@ -1,0 +1,31 @@
+Assignment name  : ex18_queue_rotate
+Expected file    : rendu/ex18_queue_rotate.cpp
+Level            : 7 (lab 3 guess: queues)
+--------------------------------------------------------------------------------
+
+A template Queue is given in include/tqueue.h. Start your file with:
+
+    #include "../include/tqueue.h"
+
+Write this member function (already declared in the class):
+
+    template <class T>
+    void Queue<T>::rotate(int k);
+
+It moves the first k items (from the front) to the back, keeping their order.
+
+- Do NOT use new or delete, and do not call enqueue/dequeue: relink nodes
+  with frontPtr and backPtr. (One way: cut the first k nodes and hang them
+  after backPtr.)
+- k bigger than the size: rotate k % size times. Rotating by size does nothing.
+- k <= 0 or empty queue: nothing changes.
+- The grader enqueues after your call: a wrong backPtr loses items, a missing
+  nullptr at the new back makes a cycle.
+
+Examples (front is on the left):
+
+    [1 2 3 4 5], k 2   -> [3 4 5 1 2]
+    [1 2 3 4 5], k 4   -> [5 1 2 3 4]
+    [1 2 3 4 5], k 5   -> [1 2 3 4 5]
+    [1 2 3],     k 7   -> [2 3 1]      (7 % 3 = 1)
+    [],          k 3   -> []

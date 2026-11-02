@@ -1,0 +1,32 @@
+Assignment name  : ex20_reverse_first_k
+Expected file    : rendu/ex20_reverse_first_k.cpp
+Level            : 7 (lab 3 guess: queues)
+--------------------------------------------------------------------------------
+
+A template Queue (include/tqueue.h) and a template Stack (include/tstack.h)
+are given. Start your file with:
+
+    #include "../include/tqueue.h"
+    #include "../include/tstack.h"
+
+Write this function (NOT a member):
+
+    template <class T>
+    void reverseFirstK(Queue<T>& q, int k);
+
+It reverses the order of the first k items (from the front). The rest stays
+as it is, after them.
+
+- Use one Stack<T> and only the public operations of both classes.
+- k bigger than the size: reverse the whole queue.
+- k <= 0: nothing changes.
+- Hint: after the reversed part is back in the queue, the untouched items
+  are in front of it. Move them behind it.
+
+Examples (front is on the left):
+
+    [1 2 3 4 5], k 3   -> [3 2 1 4 5]
+    [1 2 3 4 5], k 5   -> [5 4 3 2 1]
+    [1 2 3 4 5], k 9   -> [5 4 3 2 1]
+    [1 2 3],     k 1   -> [1 2 3]
+    [],          k 2   -> []

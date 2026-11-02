@@ -1,0 +1,30 @@
+Assignment name  : ex22_same_halves
+Expected file    : rendu/ex22_same_halves.cpp
+Level            : 7 (lab 3 guess: queues)
+--------------------------------------------------------------------------------
+
+A template Queue is given in include/tqueue.h. Start your file with:
+
+    #include <string>
+    #include "../include/tqueue.h"
+
+Write this function:
+
+    bool inLanguage(const std::string& str);
+
+It returns true if str has the form  w$w : some string w, one '$', then the
+SAME w again in the same order. (The stack chapter had w$w' with w reversed.
+Same order means FIFO, so this one is a queue job.)
+
+- Use Queue<char>: enqueue the part before '$', then compare while reading
+  the part after it.
+- No '$', or more than one '$': false.
+
+Examples:
+
+    "abc$abc"  -> true
+    "abc$cba"  -> false     (that is w$w', the stack version)
+    "$"        -> true      (w is empty)
+    "ab$abc"   -> false
+    "ab$a$b"   -> false
+    "abc"      -> false
