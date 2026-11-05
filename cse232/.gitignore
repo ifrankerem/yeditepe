@@ -1,0 +1,17 @@
+# Ders dokumanlari ve emulator
+*.pdf
+*.exe
+
+# Yerel notlar ve arac dosyalari
+/calisma-notlari.txt
+/.agents/
+/.codex/
+/.aws/
+
+# Editor ve isletim sistemi dosyalari
+/.idea/
+/.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db

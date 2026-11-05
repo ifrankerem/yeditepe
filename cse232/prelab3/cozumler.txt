@@ -1,0 +1,58 @@
+; CSE232 Prelab 3
+; Her task ayri program olarak calistirilir.
+; Task 1-2: Simulatorun stack pointer'i baslatilmis olmalidir.
+
+; Task 1: DBL alt programi
+; Sonuc: $40 = 6, $41 = 14 ($0E)
+
+        LDAA #3
+        JSR DBL
+        STAA $40
+        LDAA #7
+        JSR DBL
+        STAA $41
+        BRA DONE
+
+DBL     ASLA
+        RTS
+DONE    .END
+
+
+; Task 2: QUAD alt programi
+; Sonuc: $50 = 20 ($14)
+
+        LDAA #5
+        JSR QUAD
+        STAA $50
+        BRA DONE
+
+QUAD    JSR DBL
+        JSR DBL
+        RTS
+
+DBL     ASLA
+        RTS
+DONE    .END
+
+
+; Task 3: Machine code
+
+Part A
+
+Instruction    Addressing mode    Machine code    Bytes
+ADDA #5        Immediate          8B 05           2
+LDAA #12       Immediate          86 0C           2
+STAA $41       Direct             97 41           2
+LDAB $30,X     Indexed            E6 30           2
+SUBA $1A2B     Extended           B0 1A 2B        3
+ASLA           Inherent           48              1
+
+Part B
+
+Address    Instruction    Addressing mode    Offset    Machine code
+$0100      JSR $0130      Extended           -         BD 01 30
+$0110      BRA $0118      Relative           6         20 06
+$0108      BNE $0100      Relative           -10       26 F6
+
+BRA: $0118 - ($0110 + 2) = 6 = $06
+BNE: $0100 - ($0108 + 2) = -10 = $F6

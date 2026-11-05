@@ -1,0 +1,64 @@
+; CSE232 Prelab 2
+; Her task ayri program olarak calistirilir.
+
+; Task 1: Diziyi kopyala
+; Sonuc: $45 = 15, $46 = 8, $47 = 22
+
+        LDAA #15
+        STAA $40
+        LDAA #8
+        STAA $41
+        LDAA #22
+        STAA $42
+
+        LDX #0
+LOOP    LDAA $40,X
+        STAA $45,X
+        INX
+        CPX #3
+        BNE LOOP
+        .END
+
+
+; Task 2: Her elemani 2 ile carp
+; Sonuc: $60 = 8, $61 = 14, $62 = 4, $63 = 20
+
+        LDAA #4
+        STAA $50
+        LDAA #7
+        STAA $51
+        LDAA #2
+        STAA $52
+        LDAA #10
+        STAA $53
+
+        LDX #0
+LOOP    LDAA $50,X
+        ASLA
+        STAA $60,X
+        INX
+        CPX #4
+        BNE LOOP
+        .END
+
+
+; Task 3: Dizinin toplami
+; Sonuc: $74 = 20 ($14)
+
+        LDAA #6
+        STAA $70
+        LDAA #3
+        STAA $71
+        LDAA #9
+        STAA $72
+        LDAA #2
+        STAA $73
+
+        CLRA
+        LDX #0
+LOOP    ADDA $70,X
+        INX
+        CPX #4
+        BNE LOOP
+        STAA $74
+        .END

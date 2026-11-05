@@ -1,0 +1,56 @@
+; CSE232 Labwork 1
+; Her task ayri program olarak calistirilir.
+
+; Task 0
+; Sonuc: $45 = 22 ($16)
+
+        LDAA #25
+        LDAB #$FD
+        STAA $40
+        STAB $41
+        ADDA $41
+        STAA $45
+        .END
+
+
+; Task 1: Z = (X - 1) * 6 - 2 * Y
+; Test 1: X = 5, Y = 3 -> $53 = 18 ($12)
+; Test 2 icin girdileri X = 2, Y = 10 yap -> $53 = $F2 (-14)
+
+        LDAA #5
+        STAA $50
+        LDAA #3
+        STAA $51
+
+        LDAA $50
+        DECA
+        ASLA
+        STAA $52
+        ASLA
+        ADDA $52
+        STAA $52
+        LDAA $51
+        ASLA
+        STAA $53
+        LDAA $52
+        SUBA $53
+        STAA $53
+        .END
+
+
+; Task 2: Z = |X - Y|
+; Test 1: X = 20, Y = 7 -> $62 = 13 ($0D)
+; Test 2 icin girdileri X = 5, Y = 12 yap -> $62 = 7 ($07)
+
+        LDAA #20
+        STAA $60
+        LDAA #7
+        STAA $61
+
+        LDAA $60
+        SUBA $61
+        BCC STORE
+        COMA
+        INCA
+STORE   STAA $62
+        .END

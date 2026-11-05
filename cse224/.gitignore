@@ -1,0 +1,17 @@
+# Vivado generated project data
+.Xil/
+*.cache/
+*.hw/
+*.runs/
+*.sim/
+*.gen/
+*.ip_user_files/
+
+# Logs and simulation output
+*.jou
+*.log
+*.str
+*.wdb
+*.wlf
+vivado_pid*.zip
+vivado_pid*.debug
