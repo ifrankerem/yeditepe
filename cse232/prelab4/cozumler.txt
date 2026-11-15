@@ -1,0 +1,40 @@
+# CSE232 Prelab 4: RISC-V Basics
+# Simulator: https://riscv-simulator-five.vercel.app/
+# Her task ayri program olarak calistirilir.
+
+# Task 1: Memory and Arithmetic
+# Sonuc: t3 = 22, t4 = 12; memory 100 = 7, 104 = 15, 108 ($6C) = 12
+
+        li   t0, 7
+        li   t1, 15
+        li   t6, 100          # t6 = baslangic adresi
+        sw   t0, 0(t6)        # mem[100] = 7
+        sw   t1, 4(t6)        # mem[104] = 15
+        lw   t2, 0(t6)        # a = 7
+        lw   t3, 4(t6)        # b = 15
+        add  t3, t2, t3       # c = a + b = 22
+        addi t4, t3, -10      # d = c - 10 = 12 (subi yok)
+        sw   t4, 8(t6)        # mem[108] = 12
+
+
+# Task 2: Sum 1 to 5
+# Sonuc: t3 = 15
+# Not: i 0'dan basliyor, ilk turda 0 eklenir (6 tur). Prelab surumu i = 1 ile 5 tur doner.
+
+        li   t3, 0            # s = 0
+        li   t1, 0            # i = 0
+        li   t2, 6            # durma degeri
+loop:   add  t3, t1, t3       # s = s + i
+        addi t1, t1, 1        # i++
+        bne  t1, t2, loop     # i != 6 ise tekrar
+
+
+# Task 3: Multiply by Repeated Addition (p = 6 * 4, geri sayim)
+# Sonuc: t3 = 24
+
+        li   t0, 6            # a = 6
+        li   t3, 0            # p = 0
+        li   t1, 4            # n = 4
+loop:   add  t3, t3, t0       # p = p + a
+        addi t1, t1, -1       # n = n - 1
+        bne  t1, zero, loop   # n != 0 ise tekrar

@@ -8,6 +8,14 @@
 /.codex/
 /.aws/
 
+# Kisisel sinav calisma sistemi
+/AGENTS.md
+/CLAUDE.md
+/STUDY_PROGRESS.md
+/PAST_EXAM_ANALYSIS.md
+/STUDY_RESOURCES.md
+/renders/
+
 # Editor ve isletim sistemi dosyalari
 /.idea/
 /.vscode/
