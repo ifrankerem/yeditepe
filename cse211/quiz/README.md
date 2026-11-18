@@ -16,6 +16,7 @@ Konular: linked list, stack, queue (Chapter 4, 6, 7), graph. 38 egzersiz, 12 sev
 | 7c (LeetCode tarzı queue) | `ex31_ticket_time`, `ex32_find_winner`, `ex33_lunch_line`, `ex34_binary_numbers`, `ex35_senate` |
 | 7d (3 Kasım lab, `official_labs/lab3`) | `ex36_queue_union`, `ex37_fill_gaps` |
 | 8 (graph, henüz anlatılmadı) | `ex23_graph_degree`, `ex24_graph_bfs`, `ex25_graph_dfs`, `ex26_graph_components`, `ex27_topo_sort` |
+| 8b (graph, recursion) | `ex38_count_paths` |
 
 ## Nasıl çalışılır
 
@@ -44,6 +45,7 @@ Resmi lab soruları ayrı klasörde: `official_labs/lab1`, `lab2`, `lab3`. Her b
 - `ex31`-`ex35`: LeetCode tarzı queue problemleri (2073, 1823, 1700, binary sayılar, 649). Normal fonksiyon, `Queue<...>` ile çöz (dosyada `Queue<` geçmezse KO). `ex33` ayrıca `tstack.h`. `ex35` diğerlerinden biraz zor.
 - `ex36`-`ex37`: 3 Kasım lab soruları. Sadece `enqueue`, `dequeue`, `getFront`, `isEmpty`, `size`. `ex36`: iki `Queue<char>`'ın tekrarsız birleşimi, sadece result queue oluşturmak serbest. `ex37`: sıralı `Queue<int>`'teki boşlukları doldur, hiç yeni queue yok. İkisinde de `Stack`, dizi, pointer, `new` geçerse KO (`//` yorumları sayılmaz).
 - `ex23`-`ex27`: `include/graph.h` içindeki adjacency matrix `Graph` hazır, sadece istenen member function'ı yaz. `ex24` BFS'i `Queue<int>` ile, `ex25` DFS'i `Stack<int>` ile yap. `ex27` her doğru topological sırayı kabul eder.
+- `ex38`: DAG'de iki vertex arasındaki path sayısı, recursion ile. Dosyada `Queue` ya da `Stack` geçerse ya da `countPaths` kendini çağırmazsa KO.
 - `valgrind` ile leak kontrolü var: `new` ile açtığın her şeyi `delete` et.
 - Her testin 10 saniye süresi var. Sonsuz döngüde KO (timeout) alırsın.
 - 42 kuralı: bir egzersizden OK almadan sıradakine geçme. Notlara bakmadan çözmeye çalış.

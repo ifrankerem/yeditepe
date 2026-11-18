@@ -45,6 +45,7 @@ EXERCISES=(
     ex25_graph_dfs
     ex26_graph_components
     ex27_topo_sort
+    ex38_count_paths
 )
 FORBIDDEN='#include *<(stack|queue|list|forward_list|vector|deque|array|algorithm|set|map)>'
 
@@ -69,6 +70,14 @@ grade() {
     case $ex in ex3[1-5]_*)   # these must be solved with the given Queue
         if ! grep -q 'Queue<' "$src"; then
             echo "$ex: KO (solve it with Queue<...> from include/tqueue.h)"; return 1
+        fi ;;
+    esac
+    case $ex in ex38_*)   # must be recursive: no Queue/Stack, and countPaths calls itself
+        if grep -nE 'Queue|Stack' "$src"; then
+            echo "$ex: KO (solve it with recursion, no Queue or Stack)"; return 1
+        fi
+        if [ "$(sed 's://.*::' "$src" | grep -o 'countPaths *(' | wc -l)" -lt 2 ]; then
+            echo "$ex: KO (countPaths must call itself)"; return 1
         fi ;;
     esac
     local maxQueues=-1   # lab rule (3 November): no other container or pointer
