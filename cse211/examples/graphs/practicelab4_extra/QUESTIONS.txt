@@ -1,0 +1,298 @@
+CSE 211 - Extra Lab Practice: Graphs
+Campus friends: more BFS, DFS and friend questions
+======================================================================
+
+THE PROBLEM
+-----------
+This is the same friendship app as practice lab 4. The students are the
+vertices of an undirected graph, and two students are connected by an edge
+if they are friends. Graph keeps every student in
+vector<pair<int, Student> > STUDENTS, and every Student keeps the IDs of its
+friends in vector<int> FRIENDS.
+
+buildNetwork in main.cpp adds the 10 students and these 9 friendships, in
+this order:
+
+  Ayşe-Burak, Ayşe-Can, Burak-Deniz, Can-Deniz, Deniz-Elif, Deniz-Emre,
+  Elif-Emre, Emre-Selin, Kerem-Zeynep.
+
+  IDs: 101 Ayşe, 102 Burak, 103 Can, 104 Deniz, 105 Elif, 106 Emre,
+       107 Selin, 108 Kerem, 109 Zeynep, 110 Mert
+
+  The friend lists, in order:
+    101 Ayşe   : 102 103
+    102 Burak  : 101 104
+    103 Can    : 101 104
+    104 Deniz  : 102 103 105 106
+    105 Elif   : 104 106
+    106 Emre   : 104 105 107
+    107 Selin  : 106
+    108 Kerem  : 109
+    109 Zeynep : 108
+    110 Mert   : (none)
+
+  There are three friend groups:
+    {Ayşe, Burak, Can, Deniz, Elif, Emre, Selin}, {Kerem, Zeynep}, {Mert}
+
+
+FILES
+-----
+  Student.h, Student.cpp  The Student class. It is complete. Do not change it.
+  Graph.h                 The Graph class declaration. Do not change it.
+  Graph.cpp               Questions 1 and 6-11 are empty: you write them.
+                          Questions 2, 3 and 5 are already solved
+                          (Question 9 uses them).
+  main.cpp                Builds the campus network and runs the menu.
+  tests.cpp               Tests for all questions. Do not change it.
+  Makefile                make run starts the menu, make test runs the tests.
+  cozum/Graph.cpp         The solution. Try on your own first!
+
+
+PROVIDED FUNCTIONS
+------------------
+  Student:
+    int getId() const                     the student ID
+    string getName() const                the name
+    const vector<int>& getFriends() const the IDs of the friends
+    bool isFriend(int id) const           true if id is in the friend list
+
+  Graph:
+    int indexOf(int id) const             position in STUDENTS, or -1
+    const Student* getStudent(int id) const   the student, or nullptr
+    int getSize() const                   the number of students
+    bool contains(const vector<int>& list, int id)
+                                          true if id is in list
+
+  Already solved (you can call them):
+    int mostPopular() const                         Question 2
+    vector<int> mutualFriends(int id1, int id2) const   Question 3
+    int countGroups() const                         Question 4 (uses bfs)
+    vector<int> suggestFriends(int id) const        Question 5
+
+Hint: you can work with student IDs everywhere:
+getStudent(id)->getFriends() gives the IDs of a student's friends, and
+contains(list, id) tells you if an ID is already in a list.
+
+
+QUESTION 1: BFS and DFS traversal
+---------------------------------
+Write vector<int> Graph::bfs(int startId) const and
+      vector<int> Graph::dfs(int startId) const.
+
+Each one returns the IDs of the students it visits, in the order it visits
+them, starting from startId. Visit the friends of a student in the order they
+appear in the friend list. Only the students in the start student's group are
+visited. Return an empty vector if startId is invalid.
+
+In both functions, the result vector order is also your visited list:
+a student is visited if contains(order, id) is true.
+
+BFS:
+  Add startId to order and to a queue<int>.
+  While the queue is not empty, take the front ID out. For every friend of
+  that student who is not in order yet, add the friend to order and to the
+  queue.
+
+DFS:
+  dfs calls the recursive helper dfsVisit(startId, order).
+  dfsVisit(id, order) adds id to order, then calls itself for every friend
+  who is not in order yet.
+
+Examples:
+  bfs(101) -> 101 102 103 104 105 106 107
+  dfs(101) -> 101 102 104 103 105 106 107
+  bfs(106) -> 106 104 105 107 102 103 101
+  dfs(106) -> 106 104 102 101 103 105 107
+  bfs(108) -> 108 109
+  bfs(110) -> 110
+  bfs(999) -> (empty)
+
+Note: countGroups (Question 4) and sameGroup (Question 6) use your bfs, so
+their tests pass only after bfs works.
+
+
+QUESTION 6: Same group
+----------------------
+Write bool Graph::sameGroup(int id1, int id2) const.
+
+Return true if the two students are in the same friend group, that is, if
+there is a chain of friends from id1 to id2. A student is in the same group
+as themselves. Return false if an ID is invalid.
+
+Graph idea: two vertices are in the same connected component if one can be
+reached from the other. bfs(id1) returns id1's whole group.
+
+Examples:
+  sameGroup(101, 107) -> true    (Ayşe - Burak - Deniz - Emre - Selin)
+  sameGroup(108, 109) -> true
+  sameGroup(101, 108) -> false   (Ayşe and Kerem are in different groups)
+  sameGroup(110, 110) -> true    (Mert is in his own group)
+  sameGroup(101, 999) -> false   (invalid ID)
+
+
+QUESTION 7: DFS with a stack
+----------------------------
+Write vector<int> Graph::dfsStack(int startId) const.
+
+Write DFS again, this time WITHOUT recursion, using a stack<int>. It must
+return exactly the same order as dfs from Question 1. Return an empty vector
+if startId is invalid.
+
+Graph idea: the recursive dfs uses the call stack of the program. Here you
+use your own stack instead.
+  Push startId.
+  While the stack is not empty, pop an ID (top, then pop).
+    If it is already in order, skip it.
+    Otherwise add it to order, then push its friends that are not in order
+    yet.
+
+Be careful: a stack is last in, first out. If you push the friends in their
+normal order, the LAST friend is popped first and the order is wrong.
+Push the friends in REVERSE order, so the first friend is popped first.
+
+Also be careful: the same student can be pushed twice (through two friends)
+before it is visited. That is why you check "already in order" after you pop.
+
+Examples:
+  dfsStack(101) -> 101 102 104 103 105 106 107   (same as dfs(101))
+  dfsStack(106) -> 106 104 102 101 103 105 107   (same as dfs(106))
+  dfsStack(109) -> 109 108
+  dfsStack(999) -> (empty)
+
+  On a ring 1-2-3-4-5-1:
+  dfsStack(1)   -> 1 2 3 4 5
+  (pushing the friends in normal order would give 1 5 4 3 2: wrong)
+
+
+QUESTION 8: Distance
+--------------------
+Write int Graph::distance(int id1, int id2) const.
+
+Return the length of the shortest chain of friends from id1 to id2, that is,
+the number of friendships on it. A student is at distance 0 from themselves.
+Return -1 if id2 cannot be reached from id1, or if an ID is invalid.
+
+Graph idea: BFS visits the students level by level: first everyone 1 step
+away, then everyone 2 steps away, and so on. So the level where BFS first
+meets id2 is the shortest distance. DFS does NOT work here: the first chain
+DFS finds is not always the shortest one.
+
+Keep the distance next to each ID in the queue:
+  queue<pair<int, int> > q;     // first: student ID, second: its distance
+  q.push(make_pair(id1, 0));
+When you take a student out with distance d, its new friends get distance
+d + 1. When you take id2 out, return its distance.
+
+Examples:
+  distance(101, 102) -> 1   (friends)
+  distance(101, 104) -> 2   (Ayşe - Burak - Deniz)
+  distance(101, 106) -> 3   (Ayşe - Burak - Deniz - Emre)
+  distance(101, 107) -> 4   (Ayşe - Burak - Deniz - Emre - Selin)
+  distance(104, 104) -> 0
+  distance(101, 108) -> -1  (different groups)
+  distance(101, 999) -> -1  (invalid ID)
+
+  On a ring 1-2-3-4-5-1:
+  distance(1, 4) -> 2   (1 - 5 - 4 is shorter than 1 - 2 - 3 - 4)
+
+
+QUESTION 9: Best suggestion
+---------------------------
+Write int Graph::bestSuggestion(int id) const.
+
+Return the ID of the best friend suggestion for the student: the suggested
+student (Question 5, suggestFriends) who has the most mutual friends
+(Question 3, mutualFriends) with them. If several have the same, highest
+number of mutual friends, return the one that comes first in the suggestion
+list. Return -1 if there are no suggestions or if the ID is invalid.
+
+Graph idea: the more common neighbors two vertices have, the more likely they
+know each other. This is how real apps rank "people you may know".
+
+Use the same idea as mostPopular (Question 2): keep the best ID and its count,
+and only replace them with ">" (not ">="), so the first one wins a tie.
+
+Examples:
+  bestSuggestion(104) -> 101
+      Suggestions for Deniz: Ayşe (2 mutual: Burak, Can), Selin (1 mutual: Emre)
+  bestSuggestion(107) -> 104
+      Suggestions for Selin: Deniz (1 mutual), Elif (1 mutual) -> tie, Deniz first
+  bestSuggestion(105) -> 102
+      Suggestions for Elif: Burak, Can, Selin, all 1 mutual -> Burak first
+  bestSuggestion(110) -> -1   (Mert has no friends)
+  bestSuggestion(108) -> -1   (Kerem's only friend has no other friends)
+  bestSuggestion(999) -> -1   (invalid ID)
+
+
+QUESTION 10: Count triangles
+----------------------------
+Write int Graph::countTriangles(int id) const.
+
+A triangle is three students who are all friends with each other: A is a
+friend of B, B is a friend of C and C is a friend of A. Return the number of
+triangles the student with this ID is in. Return -1 if the ID is invalid.
+
+Graph idea: a triangle is a cycle of length 3. The student is in a triangle
+with two of their friends when those two friends are also friends with each
+other.
+
+Be careful: Burak-Can and Can-Burak are the same pair, so they are ONE
+triangle. Go through every pair of friends only once: with two positions
+i < j in the friend list.
+
+You can use isFriend(id) of a Student to check one friendship.
+
+Examples (campus network):
+  countTriangles(104) -> 1   (Deniz, Elif, Emre)
+  countTriangles(105) -> 1   (the same triangle, from Elif)
+  countTriangles(101) -> 0   (Burak and Can are not friends)
+  countTriangles(110) -> 0   (Mert has no friends)
+  countTriangles(999) -> -1  (invalid ID)
+
+Campus network + Burak-Can:
+  countTriangles(101) -> 1   (Ayşe Burak Can)
+  countTriangles(102) -> 2   (Ayşe Burak Can, Burak Can Deniz)
+  countTriangles(104) -> 2   (Burak Can Deniz, Deniz Elif Emre)
+
+4 students, all friends:
+  countTriangles(1)   -> 3   (1 2 3, 1 2 4, 1 3 4)
+
+
+QUESTION 11: Is it a path?
+--------------------------
+Write bool Graph::isPath(const vector<int>& path) const.
+
+The list holds student IDs. Return true if the list is a path: every two
+students next to each other in the list are friends.
+  - An empty list is not a path: return false.
+  - A list with one valid ID is a path: return true.
+  - If any ID in the list is invalid, return false.
+
+Graph idea: a path is a sequence of vertices where every two neighbors in the
+sequence are connected by an edge.
+
+Be careful: check that the IDs are valid before you call getStudent(id)->...,
+because getStudent returns nullptr for an invalid ID. Also be careful with
+path.size() - 1: size() is unsigned, so for an empty list it is not -1.
+
+Examples:
+  isPath({101, 102, 104, 106, 107}) -> true   (Ayşe Burak Deniz Emre Selin)
+  isPath({107, 106, 104, 102, 101}) -> true   (the same path backwards)
+  isPath({101, 104})                -> false  (Ayşe and Deniz are not friends)
+  isPath({101, 102, 104, 107})      -> false  (Deniz and Selin are not friends)
+  isPath({107, 108})                -> false  (different groups)
+  isPath({})                        -> false  (empty list)
+  isPath({110})                     -> true   (one student)
+  isPath({999})                     -> false  (invalid ID)
+  isPath({101, 102, 999})           -> false  (invalid ID)
+
+
+COMPILING AND RUNNING
+---------------------
+Run the tests for all questions, or only one question:
+  make test
+  make test Q=7
+  make test Q=11
+
+Start the menu (options 1-6 only):
+  make run
