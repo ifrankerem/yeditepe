@@ -1,0 +1,94 @@
+CSE232 Prelab 6 — Makefile + C Preprocessor (alıştırma görevleri)
+Kaynak: CSE232_Prelab_Makefiles_Preprocessor (1).pdf
+Çıktılar birebir aynı olmalı (boşluk, büyük/küçük harf, satır sayısı).
+Önerilen sıra: 1, 2, 3, 5 (bozuk/), 4.
+
+======================================================================
+GÖREV 1 — prelab6/macros.c   (Key Idea 2, Example 1)
+======================================================================
+Fonksiyon YOK, sadece #define ile şu macro'ları yaz:
+  CUBE(x)    -> x'in küpü
+  MIN(a, b)  -> küçük olan
+  ABS(x)     -> mutlak değer
+  DOUBLE(x)  -> BİLEREK parantezsiz yaz:  #define DOUBLE(x) x + x
+
+main() şunu yazdırsın:
+  CUBE(3) = 27
+  CUBE(1 + 1) = 8
+  MIN(4, 9) = 4
+  ABS(-7) = 7
+  ABS(2 - 5) = 3
+  3 * DOUBLE(2) = ?
+
+Son satırın sonucunu ÇALIŞTIRMADAN önce tahmin et, dosyanın başına
+yorum olarak yaz (// tahmin: ...). Sonra çalıştır ve şununla bak:
+  gcc -E -P macros.c | tail -15
+
+======================================================================
+GÖREV 2 — prelab6/lang.c   (Key Idea 3, Example 2)
+======================================================================
+- LANG komut satırından verilmediyse 1 olsun (#ifndef ile).
+- LANG 1 ise:        Merhaba
+  LANG 2 ise:        Hello
+  başka bir değerse: Unknown language
+- Sadece #if / #elif / #else / #endif kullan, normal if YOK.
+
+Test:
+  $ gcc lang.c -o lang && ./lang
+  Merhaba
+  $ gcc -DLANG=2 lang.c -o lang && ./lang
+  Hello
+  $ gcc -DLANG=7 lang.c -o lang && ./lang
+  Unknown language
+
+======================================================================
+GÖREV 3 — prelab6/order.c   (Example 3, çok satırlı macro)
+======================================================================
+ORDER(a, b) macro'su yaz: a > b ise a ile b'yi swap etsin,
+değilse hiçbir şey yapmasın. Sonunda a her zaman küçük olan olsun.
+- Fonksiyon YOK, macro birden fazla satır olsun (satır sonlarında \).
+
+main():
+  int x = 9, y = 4;  ORDER(x, y);  -> yazdır
+  int p = 2, q = 6;  ORDER(p, q);  -> yazdır
+
+Çıktı:
+  x = 4, y = 9
+  p = 2, q = 6
+
+======================================================================
+GÖREV 4 — prelab6/proje/   (Key Idea 4–7, Example 4–6)
+======================================================================
+Dosyalar:
+  stats.h / stats.c : int sum3(int a, int b, int c);
+                      int max3(int a, int b, int c);
+  hello.h / hello.c : void hello(char *name);   -> "Hello, <name>!" yazar
+  main.c            : hepsini çağırır
+- Her .h'de include guard olsun (STATS_H, HELLO_H).
+- main.c'nin başında #ifdef DEBUG ile şu satır olsun:  Debug: main started
+
+main çıktısı:
+  Hello, Systems!
+  sum3(4, 7, 2) = 13
+  max3(4, 7, 2) = 7
+
+Makefile:
+  - CC, CFLAGS (= -Wall), OBJS değişkenleri
+  - link kuralında $@, derleme kurallarında $<
+  - her .o'nun prerequisite'lerinde .c ve include ettiği .h'ler
+  - run ve clean target'ları, .PHONY
+  - program adı: app
+
+Kontrol (her birinin çıktısını gözle):
+  $ make                          -> 3 derleme + 1 link
+  $ make                          -> make: 'app' is up to date.
+  $ touch stats.c && make         -> sadece stats.c derlenir + link
+  $ touch hello.h && make         -> hangi dosyalar derlendi? neden?
+  $ make clean && make CFLAGS=-DDEBUG run   -> ilk satır Debug: main started
+
+======================================================================
+GÖREV 5 — prelab6/bozuk/   (Common Mistakes)
+======================================================================
+bozuk/GOREV.txt dosyasına bak. 6 hata: 3 Makefile, 3 main.c.
+Her hata için bozuk/cevaplar.txt dosyasına bir satır yaz:
+  hata mesajı / sebebi / düzeltme

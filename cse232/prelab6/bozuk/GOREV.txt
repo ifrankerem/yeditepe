@@ -1,0 +1,24 @@
+Bozuk proje: 6 hata var (3 tanesi Makefile'da, 3 tanesi main.c'de).
+.h dosyalari, shapes.c ve util.c dogru; onlara dokunma.
+
+Yontem: make -> ilk hatayi oku -> hangi satir, ne diyor -> duzelt -> tekrar make.
+Her hata icin bir satir yaz: hata mesaji / sebebi / duzeltme.
+
+Bitince bu iki komutun ciktisi tam olarak boyle olmali:
+
+$ make clean && make run
+...
+./app
+2 x 3: area 6, perimeter 10
+4 x 5: area 20, perimeter 18
+1 x 1: area 1, perimeter 4
+Biggest area: 20
+
+$ make clean && make CFLAGS=-DDEBUG run
+...
+./app
+2 x 3: area 6, perimeter 10
+4 x 5: area 20, perimeter 18
+1 x 1: area 1, perimeter 4
+Debug: checked 3 rects
+Biggest area: 20
