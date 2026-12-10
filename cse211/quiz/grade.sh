@@ -46,6 +46,18 @@ EXERCISES=(
     ex26_graph_components
     ex27_topo_sort
     ex38_count_paths
+    ex39_count_at_level
+    ex40_max_width
+    ex41_is_complete
+    ex42_same_tree
+    ex43_symmetric
+    ex44_one_child
+    ex45_kth_smallest
+    ex46_count_in_range
+    ex47_delete_node
+    ex48_is_avl
+    ex49_rotate
+    ex50_avl_insert
 )
 FORBIDDEN='#include *<(stack|queue|list|forward_list|vector|deque|array|algorithm|set|map)>'
 

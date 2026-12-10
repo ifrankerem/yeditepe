@@ -1,25 +1,23 @@
-CC = cc
-CXXFLAGS = -Wall 
-INFILES = hello.c stats.c  main.c
-HEADERS = hello.h stats.h 
-OBJFILES = $(INFILES:.cpp=.o)
+CC = gcc
+CFLAGS = -Wall
+OBJS = main.o stats.o hello.o
 
-NAME = prog
+app: $(OBJS)
+	$(CC) $(OBJS) -o $@
 
-all: $(NAME)
+main.o: main.c stats.h hello.h
+	$(CC) $(CFLAGS) -c $<
 
-$(NAME): $(OBJFILES)
-	$(CC) $(CXXFLAGS) $(OBJFILES) -o $(NAME)
+stats.o: stats.c stats.h
+	$(CC) $(CFLAGS) -c $<
 
-%.o: %.cpp $(HEADERS)
-	$(CC) $(CXXFLAGS) -c $< -o $@
+hello.o: hello.c hello.h
+	$(CC) $(CFLAGS) -c $<
+
+run: app
+	./app
 
 clean:
-	rm -f $(OBJFILES)
+	rm -f $(OBJS) app
 
-fclean: clean
-	rm -f $(NAME)
-
-re: fclean all
-
-.PHONY: all clean fclean re
+.PHONY: run clean

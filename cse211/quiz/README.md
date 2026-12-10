@@ -1,6 +1,6 @@
 # CSE 211 Lab Quiz (42 tarzı)
 
-Konular: linked list, stack, queue (Chapter 4, 6, 7), graph. 38 egzersiz, 12 seviye.
+Konular: linked list, stack, queue (Chapter 4, 6, 7), graph, tree. 50 egzersiz, 13 seviye.
 
 | Seviye | Egzersiz |
 |--------|----------|
@@ -17,6 +17,10 @@ Konular: linked list, stack, queue (Chapter 4, 6, 7), graph. 38 egzersiz, 12 sev
 | 7d (3 Kasım lab, `official_labs/lab3`) | `ex36_queue_union`, `ex37_fill_gaps` |
 | 8 (graph, henüz anlatılmadı) | `ex23_graph_degree`, `ex24_graph_bfs`, `ex25_graph_dfs`, `ex26_graph_components`, `ex27_topo_sort` |
 | 8b (graph, recursion) | `ex38_count_paths` |
+| 9 (tree, 7 Aralık lab) | `ex39_count_at_level`, `ex40_max_width`, `ex41_is_complete` |
+| 9b (binary tree) | `ex42_same_tree`, `ex43_symmetric`, `ex44_one_child` |
+| 9c (BST) | `ex45_kth_smallest`, `ex46_count_in_range`, `ex47_delete_node` |
+| 9d (AVL) | `ex48_is_avl`, `ex49_rotate`, `ex50_avl_insert` |
 
 ## Nasıl çalışılır
 
@@ -46,6 +50,7 @@ Resmi lab soruları ayrı klasörde: `official_labs/lab1`, `lab2`, `lab3`. Her b
 - `ex36`-`ex37`: 3 Kasım lab soruları. Sadece `enqueue`, `dequeue`, `getFront`, `isEmpty`, `size`. `ex36`: iki `Queue<char>`'ın tekrarsız birleşimi, sadece result queue oluşturmak serbest. `ex37`: sıralı `Queue<int>`'teki boşlukları doldur, hiç yeni queue yok. İkisinde de `Stack`, dizi, pointer, `new` geçerse KO (`//` yorumları sayılmaz).
 - `ex23`-`ex27`: `include/graph.h` içindeki adjacency matrix `Graph` hazır, sadece istenen member function'ı yaz. `ex24` BFS'i `Queue<int>` ile, `ex25` DFS'i `Stack<int>` ile yap. `ex27` her doğru topological sırayı kabul eder.
 - `ex38`: DAG'de iki vertex arasındaki path sayısı, recursion ile. Dosyada `Queue` ya da `Stack` geçerse ya da `countPaths` kendini çağırmazsa KO.
+- `ex39`-`ex50`: `include/tree.h` içindeki pointer-based `TreeNode` hazır (slayttaki ve hocanın tree örneklerindekiyle aynı). Normal fonksiyon yaz. `countNodes`, `height`, `search`, `insert`, `isBST`, `destroyTree` hazır, aynı isimle kendi fonksiyonunu yazma. Level order için `Queue<TreeNode*>`. Önceki egzersizin fonksiyonu lazımsa (`ex40`, `ex50`) dosyana kopyala. `ex47` silinen node'u `delete` etmeli (valgrind).
 - `valgrind` ile leak kontrolü var: `new` ile açtığın her şeyi `delete` et.
 - Her testin 10 saniye süresi var. Sonsuz döngüde KO (timeout) alırsın.
 - 42 kuralı: bir egzersizden OK almadan sıradakine geçme. Notlara bakmadan çözmeye çalış.

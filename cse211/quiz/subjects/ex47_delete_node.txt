@@ -1,0 +1,60 @@
+Assignment name  : ex47_delete_node
+Expected file    : rendu/ex47_delete_node.cpp
+Level            : 9c (binary search trees)
+--------------------------------------------------------------------------------
+
+A pointer-based binary tree is given in include/tree.h (the same TreeNode
+as the slides and the tree examples). Start your file with:
+
+    #include "../include/tree.h"
+
+    struct TreeNode {
+        int item;
+        TreeNode *leftChildPtr;
+        TreeNode *rightChildPtr;
+    };
+
+Provided in tree.h (call them, do not write your own with the same name):
+countNodes, height (empty 0, one node 1), search, insert (BST), isBST,
+newTreeNode, destroyTree. Queue<TreeNode*> comes from tqueue.h
+(enqueue, dequeue(x), getFront(x), isEmpty, size). No <algorithm>: write
+a > b ? a : b instead of max.
+
+Trees in the examples ("level order" with # for a missing child):
+
+  A:        1                S (BST, inserted 50 30 70 20 40 60 80 35 45 65):
+          /   \                            50
+         2     3                        /      \
+        / \     \                     30        70
+       4   5     6                   /  \      /  \
+                                   20    40   60   80
+  A = 1 2 3 4 5 # 6                     /  \    \
+                                       35  45    65
+  S = 50 30 70 20 40 60 80 # # 35 45 # 65
+
+Write this function:
+
+    TreeNode *deleteNode(TreeNode *root, int key);
+
+root is a BST. Delete the node with this key and return the root of the new
+tree (it can be another node, or NULL). If key is not in the tree, return it
+unchanged. Free the deleted node with delete (valgrind checks).
+
+The three cases of the slides:
+  Case 1  a leaf: the parent's pointer becomes NULL.
+  Case 2  one child: the child takes the node's place.
+  Case 3  two children: find the INORDER SUCCESSOR (the leftmost node of the
+          right subtree), copy its item into the node, then delete the
+          successor from the right subtree (it has no left child).
+
+- The function returns the new root of a subtree, so the recursive call is
+      root->leftChildPtr = deleteNode(root->leftChildPtr, key);
+  and the parent's pointer is updated for free.
+
+Examples (results in level order):
+    S delete 20 (leaf)         -> 50 30 70 # 40 60 80 35 45 # 65
+    S delete 60 (right child)  -> 50 30 70 20 40 65 80 # # 35 45
+    S delete 30 (two children) -> 50 35 70 20 40 60 80 # # # 45 # 65
+    S delete 50 (the root)     -> 60 30 70 20 40 65 80 # # 35 45
+    S delete 99                -> unchanged
+    8 delete 8                 -> (empty)

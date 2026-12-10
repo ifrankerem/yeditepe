@@ -1,0 +1,5 @@
+*.o
+lab5
+lab5_tests
+cozum_tests
+*.exe

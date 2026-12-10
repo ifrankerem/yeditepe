@@ -1,0 +1,62 @@
+Assignment name  : ex50_avl_insert
+Expected file    : rendu/ex50_avl_insert.cpp
+Level            : 9d (AVL trees)
+--------------------------------------------------------------------------------
+
+A pointer-based binary tree is given in include/tree.h (the same TreeNode
+as the slides and the tree examples). Start your file with:
+
+    #include "../include/tree.h"
+
+    struct TreeNode {
+        int item;
+        TreeNode *leftChildPtr;
+        TreeNode *rightChildPtr;
+    };
+
+Provided in tree.h (call them, do not write your own with the same name):
+countNodes, height (empty 0, one node 1), search, insert (BST), isBST,
+newTreeNode, destroyTree. Queue<TreeNode*> comes from tqueue.h
+(enqueue, dequeue(x), getFront(x), isEmpty, size). No <algorithm>: write
+a > b ? a : b instead of max.
+
+Trees in the examples ("level order" with # for a missing child):
+
+  A:        1                S (BST, inserted 50 30 70 20 40 60 80 35 45 65):
+          /   \                            50
+         2     3                        /      \
+        / \     \                     30        70
+       4   5     6                   /  \      /  \
+                                   20    40   60   80
+  A = 1 2 3 4 5 # 6                     /  \    \
+                                       35  45    65
+  S = 50 30 70 20 40 60 80 # # 35 45 # 65
+
+Write this function:
+
+    TreeNode *avlInsert(TreeNode *root, int x);
+
+Insert x like in a BST (if x is already in the tree, do nothing), then
+restore the AVL property and return the new root. You need rotateRight and
+rotateLeft from ex49: copy them into this file.
+
+After the recursive call returns you are on the path back up from the new
+node. At each node:
+    balance = height(left) - height(right)
+  balance > 1 (left too tall):
+      x < left child's item  -> left-left:  rotateRight(root)
+      x > left child's item  -> left-right: left = rotateLeft(left),
+                                            then rotateRight(root)
+  balance < -1 (right too tall): the mirror cases
+      x > right child's item -> rotateLeft(root)
+      x < right child's item -> right = rotateRight(right), then rotateLeft(root)
+Return what the rotation returns: the new root of this subtree.
+
+Examples (level order after inserting one by one into an empty tree):
+    30 20 10       -> 20 10 30    (single right rotation)
+    10 20 30       -> 20 10 30    (single left rotation)
+    30 10 20       -> 20 10 30    (left-right)
+    10 30 20       -> 20 10 30    (right-left)
+    50 30 70 20 10 -> 50 20 70 10 30   (the rotation is at 30, not the root)
+    1 2 3 4 5 6 7  -> 4 2 6 1 3 5 7
+    5 5 5          -> 5

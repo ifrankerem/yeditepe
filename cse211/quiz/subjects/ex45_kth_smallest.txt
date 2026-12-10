@@ -1,0 +1,53 @@
+Assignment name  : ex45_kth_smallest
+Expected file    : rendu/ex45_kth_smallest.cpp
+Level            : 9c (binary search trees)
+--------------------------------------------------------------------------------
+
+A pointer-based binary tree is given in include/tree.h (the same TreeNode
+as the slides and the tree examples). Start your file with:
+
+    #include "../include/tree.h"
+
+    struct TreeNode {
+        int item;
+        TreeNode *leftChildPtr;
+        TreeNode *rightChildPtr;
+    };
+
+Provided in tree.h (call them, do not write your own with the same name):
+countNodes, height (empty 0, one node 1), search, insert (BST), isBST,
+newTreeNode, destroyTree. Queue<TreeNode*> comes from tqueue.h
+(enqueue, dequeue(x), getFront(x), isEmpty, size). No <algorithm>: write
+a > b ? a : b instead of max.
+
+Trees in the examples ("level order" with # for a missing child):
+
+  A:        1                S (BST, inserted 50 30 70 20 40 60 80 35 45 65):
+          /   \                            50
+         2     3                        /      \
+        / \     \                     30        70
+       4   5     6                   /  \      /  \
+                                   20    40   60   80
+  A = 1 2 3 4 5 # 6                     /  \    \
+                                       35  45    65
+  S = 50 30 70 20 40 60 80 # # 35 45 # 65
+
+Write this function:
+
+    int kthSmallest(TreeNode *root, int k);
+
+root is a BST. Return the k-th smallest item (k = 1 is the smallest).
+Return -1 if k < 1 or k is larger than the number of nodes. Do not change
+the tree.
+
+Two ways:
+- Inorder traversal (it visits a BST in sorted order) with a counter passed
+  by reference (int &count): the k-th node visited is the answer.
+- With countNodes: L = countNodes(left subtree). If k == L + 1 the root is
+  the answer; if k <= L go left; otherwise go right and look for the
+  (k - L - 1)-th smallest there.
+
+Examples (S, inorder 20 30 35 40 45 50 60 65 70 80):
+    kthSmallest(S, 1)  -> 20       kthSmallest(S, 10) -> 80
+    kthSmallest(S, 3)  -> 35       kthSmallest(S, 11) -> -1
+    kthSmallest(S, 6)  -> 50       kthSmallest(S, 0)  -> -1

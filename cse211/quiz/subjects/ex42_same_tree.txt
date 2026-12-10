@@ -1,0 +1,51 @@
+Assignment name  : ex42_same_tree
+Expected file    : rendu/ex42_same_tree.cpp
+Level            : 9b (binary trees)
+--------------------------------------------------------------------------------
+
+A pointer-based binary tree is given in include/tree.h (the same TreeNode
+as the slides and the tree examples). Start your file with:
+
+    #include "../include/tree.h"
+
+    struct TreeNode {
+        int item;
+        TreeNode *leftChildPtr;
+        TreeNode *rightChildPtr;
+    };
+
+Provided in tree.h (call them, do not write your own with the same name):
+countNodes, height (empty 0, one node 1), search, insert (BST), isBST,
+newTreeNode, destroyTree. Queue<TreeNode*> comes from tqueue.h
+(enqueue, dequeue(x), getFront(x), isEmpty, size). No <algorithm>: write
+a > b ? a : b instead of max.
+
+Trees in the examples ("level order" with # for a missing child):
+
+  A:        1                S (BST, inserted 50 30 70 20 40 60 80 35 45 65):
+          /   \                            50
+         2     3                        /      \
+        / \     \                     30        70
+       4   5     6                   /  \      /  \
+                                   20    40   60   80
+  A = 1 2 3 4 5 # 6                     /  \    \
+                                       35  45    65
+  S = 50 30 70 20 40 60 80 # # 35 45 # 65
+
+Write this function:
+
+    bool isSameTree(TreeNode *a, TreeNode *b);
+
+Return true if the two trees have the same shape and the same items in the
+same places.
+
+- Three cases: both empty, only one empty, both non-empty.
+- Both non-empty: the items are equal AND the left subtrees are the same AND
+  the right subtrees are the same.
+
+Examples:
+    A, a copy of A     -> true
+    1 2 3, 1 2 4       -> false   (one item differs)
+    1 2, 1 # 2         -> false   (2 is a left child in one, right in the other)
+    empty, empty       -> true
+    empty, one node    -> false

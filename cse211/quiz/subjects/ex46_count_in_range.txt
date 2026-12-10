@@ -1,0 +1,51 @@
+Assignment name  : ex46_count_in_range
+Expected file    : rendu/ex46_count_in_range.cpp
+Level            : 9c (binary search trees)
+--------------------------------------------------------------------------------
+
+A pointer-based binary tree is given in include/tree.h (the same TreeNode
+as the slides and the tree examples). Start your file with:
+
+    #include "../include/tree.h"
+
+    struct TreeNode {
+        int item;
+        TreeNode *leftChildPtr;
+        TreeNode *rightChildPtr;
+    };
+
+Provided in tree.h (call them, do not write your own with the same name):
+countNodes, height (empty 0, one node 1), search, insert (BST), isBST,
+newTreeNode, destroyTree. Queue<TreeNode*> comes from tqueue.h
+(enqueue, dequeue(x), getFront(x), isEmpty, size). No <algorithm>: write
+a > b ? a : b instead of max.
+
+Trees in the examples ("level order" with # for a missing child):
+
+  A:        1                S (BST, inserted 50 30 70 20 40 60 80 35 45 65):
+          /   \                            50
+         2     3                        /      \
+        / \     \                     30        70
+       4   5     6                   /  \      /  \
+                                   20    40   60   80
+  A = 1 2 3 4 5 # 6                     /  \    \
+                                       35  45    65
+  S = 50 30 70 20 40 60 80 # # 35 45 # 65
+
+Write this function:
+
+    int countInRange(TreeNode *root, int low, int high);
+
+root is a BST. Return how many items x satisfy low <= x <= high.
+
+Use the BST order to skip subtrees:
+- root's item < low: nothing in the LEFT subtree can be in range.
+- root's item > high: nothing in the RIGHT subtree can be in range.
+- otherwise count the root and look at both sides.
+
+Examples:
+    countInRange(S, 35, 65)  -> 6    (35 40 45 50 60 65)
+    countInRange(S, 0, 100)  -> 10
+    countInRange(S, 51, 59)  -> 0
+    countInRange(S, 80, 80)  -> 1
+    countInRange(S, 60, 50)  -> 0    (low > high)

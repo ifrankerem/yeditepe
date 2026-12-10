@@ -1,0 +1,59 @@
+Assignment name  : ex49_rotate
+Expected file    : rendu/ex49_rotate.cpp
+Level            : 9d (AVL trees)
+--------------------------------------------------------------------------------
+
+A pointer-based binary tree is given in include/tree.h (the same TreeNode
+as the slides and the tree examples). Start your file with:
+
+    #include "../include/tree.h"
+
+    struct TreeNode {
+        int item;
+        TreeNode *leftChildPtr;
+        TreeNode *rightChildPtr;
+    };
+
+Provided in tree.h (call them, do not write your own with the same name):
+countNodes, height (empty 0, one node 1), search, insert (BST), isBST,
+newTreeNode, destroyTree. Queue<TreeNode*> comes from tqueue.h
+(enqueue, dequeue(x), getFront(x), isEmpty, size). No <algorithm>: write
+a > b ? a : b instead of max.
+
+Trees in the examples ("level order" with # for a missing child):
+
+  A:        1                S (BST, inserted 50 30 70 20 40 60 80 35 45 65):
+          /   \                            50
+         2     3                        /      \
+        / \     \                     30        70
+       4   5     6                   /  \      /  \
+                                   20    40   60   80
+  A = 1 2 3 4 5 # 6                     /  \    \
+                                       35  45    65
+  S = 50 30 70 20 40 60 80 # # 35 45 # 65
+
+Write these two functions:
+
+    TreeNode *rotateRight(TreeNode *k2);
+    TreeNode *rotateLeft(TreeNode *k1);
+
+Each one returns the new root of the rotated subtree. Child becomes parent:
+
+  rotateRight(k2):              rotateLeft(k1):
+        k2           k1             k1               k2
+       /  \         /  \           /  \             /  \
+      k1   C  ->   A    k2        A    k2    ->    k1   C
+     /  \              /  \           /  \        /  \
+    A    B            B    C         B    C      A    B
+
+B changes parent. The inorder (A k1 B k2 C) does not change.
+If the pointer is NULL, or k2 has no left child (rotateRight), or k1 has no
+right child (rotateLeft), return it unchanged.
+
+- Keep the child in a variable BEFORE you change any pointer.
+- No new, no delete: only move pointers.
+
+Examples (level order):
+    rotateRight(30 20 10) -> 20 10 30
+    rotateLeft(10 20 30)  -> 20 10 30
+    rotateRight(BST 50 30 70 20 40 10) -> 30 20 50 10 # 40 70  (40 moves under 50)

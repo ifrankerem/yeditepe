@@ -1,0 +1,374 @@
+CSE 211 - Lab Practice 5: Trees
+Tree, binary tree, binary search tree and AVL tree
+======================================================================
+
+THE SETUP
+---------
+The same pointer-based TreeNode as the slides and the tree examples:
+
+  struct TreeNode {
+      TreeItemType item;        // int
+      TreeNode *leftChildPtr;
+      TreeNode *rightChildPtr;
+  };
+
+Every question is ONE function in Tree.cpp. Most of them are a few lines of
+recursion. Think of every tree as "a root, a left subtree and a right
+subtree", and of NULL as the empty tree.
+
+Two trees are used in many examples:
+
+  A:        1                 S (BST, keys inserted in the order
+          /   \                  50 30 70 20 40 60 80 35 45 65):
+         2     3
+        / \     \                          50
+       4   5     6                      /      \
+                                      30        70
+  level order: 1 2 3 4 5 # 6         /  \      /  \
+                                   20    40   60   80
+                                        /  \    \
+                                       35  45    65
+
+  level order of S: 50 30 70 20 40 60 80 # # 35 45 # 65
+  inorder of S:     20 30 35 40 45 50 60 65 70 80
+
+"Level order" lists the nodes level by level, left to right; # is a missing
+child. This is how the tests show a tree (levelString) and how they build one
+(buildLevelOrder, with NIL for #).
+
+Definitions from the slides:
+  level   the root is at level 1; a child is 1 level below its parent
+  height  number of nodes on the longest root-to-leaf path
+          (empty tree: 0, one node: 1)
+
+
+RULES (like the lab)
+--------------------
+  - Only TreeNode pointers, recursion and the given Queue class.
+  - No vector, queue, stack, list, map or set from the STL
+    (make test warns if Tree.cpp includes one).
+  - You can call the provided functions (below), your own answers to earlier
+    questions and your own helper functions.
+  - Every function must work for the EMPTY tree (root == NULL).
+
+
+FILES
+-----
+  Tree.h            TreeNode, Queue and all declarations. Do not change it.
+  TreeProvided.cpp  The provided functions. Do not change it.
+  Tree.cpp          The 12 questions: you write them.
+  tests.cpp         Tests for all questions. Do not change it.
+  main.cpp          A playground: try things and draw trees (make run).
+  Makefile          make test, make test Q=5, make run
+  cozum/Tree.cpp    The solution. Try on your own first!
+
+
+PROVIDED FUNCTIONS
+------------------
+  int countNodes(TreeNode *t)          number of nodes
+  int height(TreeNode *t)              height (empty: 0)
+  bool search(TreeNode *root, int x)   is x in the BST?
+  TreeNode *insert(TreeNode *root, int x)   BST insert, returns the root
+  bool isBST(TreeNode *root)           is this binary tree a BST?
+  TreeNode *newTreeNode(int x)         a new leaf
+  void destroyTree(TreeNode *&t)       deletes every node, sets t to NULL
+  void printTree(TreeNode *root)       draws the tree sideways (for main.cpp)
+
+  Queue (of TreeNode*): enqueue(p), dequeue(p) (false when empty), isEmpty().
+  NULL can be enqueued like any other pointer.
+
+
+======================================================================
+                              PART 1: TREE
+======================================================================
+
+QUESTION 1: Count the nodes at a level
+--------------------------------------
+Write int countAtLevel(TreeNode *root, int level).
+
+Return the number of nodes at this level. Return 0 if there is no such level
+(level < 1, or deeper than the tree).
+
+Idea: the nodes at level L of the tree are the nodes at level L-1 of the two
+subtrees. Level 1 is the root itself.
+
+Examples:
+  countAtLevel(A, 1) -> 1      countAtLevel(S, 3) -> 4   (20 40 60 80)
+  countAtLevel(A, 2) -> 2      countAtLevel(S, 4) -> 3   (35 45 65)
+  countAtLevel(A, 3) -> 3      countAtLevel(A, 0) -> 0
+  countAtLevel(A, 4) -> 0      countAtLevel(empty, 1) -> 0
+
+
+QUESTION 2: Maximum width
+-------------------------
+Write int maxWidth(TreeNode *root).
+
+Return the largest number of nodes on one level. The empty tree has width 0.
+
+Idea: you already have height (provided) and countAtLevel (Question 1).
+Second way (harder, good practice for the queue): level order with the Queue,
+counting how many nodes are on each level.
+
+Examples:
+  maxWidth(A) -> 3     (level 3: 4 5 6)
+  maxWidth(S) -> 4     (level 3: 20 40 60 80; level 4 has only 3)
+  maxWidth(1 2 # 3 # 4) -> 1    (a chain)
+  maxWidth(empty) -> 0
+
+
+QUESTION 3: Is it a complete binary tree?
+-----------------------------------------
+Write bool isComplete(TreeNode *root).
+
+Slides: a complete binary tree of height h is full down to level h-1, and
+level h is filled in from LEFT TO RIGHT (no gaps).
+
+Idea: go in level order with the Queue, and enqueue the children even when
+they are NULL. In a complete tree, once a NULL comes out of the queue, every
+pointer after it must also be NULL. A real node after a NULL means a gap.
+
+Examples:
+  1 2 3 4 5 6 7  -> true     (full is also complete)
+  1 2 3 4 5 6    -> true
+  1 2 3 4        -> true
+  A (1 2 3 4 5 # 6) -> false (gap before 6)
+  1 2 3 # 4      -> false    (right child without a left child)
+  1 2 # 3        -> false
+  empty          -> true
+
+
+======================================================================
+                           PART 2: BINARY TREE
+======================================================================
+
+QUESTION 4: Same tree
+---------------------
+Write bool isSameTree(TreeNode *a, TreeNode *b).
+
+Return true if the two trees have the same shape and the same items in the
+same places.
+
+Be careful with the cases: both empty, only one empty, both non-empty.
+
+Examples:
+  A and a copy of A      -> true
+  1 2 3 and 1 2 4        -> false   (one item differs)
+  1 2 and 1 # 2          -> false   (2 is a left child in one, right in the other)
+  empty and empty        -> true
+  empty and one node     -> false
+
+
+QUESTION 5: Symmetric tree
+--------------------------
+Write bool isSymmetric(TreeNode *root).
+
+Return true if the tree is the mirror image of itself (fold it down the
+middle and the two halves match). The empty tree is symmetric.
+
+Idea: write a helper isMirror(TreeNode *a, TreeNode *b): a and b are mirrors
+if their items are equal, a's LEFT is the mirror of b's RIGHT, and a's RIGHT
+is the mirror of b's LEFT. Then the tree is symmetric if its left and right
+subtrees are mirrors of each other.
+
+        1                    1                    1
+      /   \                /   \                /   \
+     2     2              2     2              2     2
+    / \   / \              \     \            / \   / \
+   3   4 4   3              3     3          3   4 3   4
+     true                   false              false
+
+Examples:
+  1 2 2 3 4 4 3  -> true
+  1 2 2 # 3 # 3  -> false
+  1 2 2 3 4 3 4  -> false   (same shape, but the items are not mirrored)
+  1 2 3          -> false
+  one node       -> true
+
+
+QUESTION 6: Nodes with exactly one child
+----------------------------------------
+Write int countOneChild(TreeNode *root).
+
+Return the number of nodes that have exactly one child (left only or right
+only). These are the "case 2" nodes of BST deletion.
+
+Examples:
+  countOneChild(A) -> 1          (3 has only a right child)
+  countOneChild(S) -> 1          (60 has only a right child)
+  countOneChild(1 2 3 4 5 6 7) -> 0
+  countOneChild(chain 1-2-3-4) -> 3
+  countOneChild(empty) -> 0
+
+
+======================================================================
+                        PART 3: BINARY SEARCH TREE
+======================================================================
+
+In a BST every item in the left subtree is smaller than the node and every
+item in the right subtree is larger. Inorder visits the items in sorted order.
+Use this: a BST question that visits every node is usually not the best
+answer.
+
+
+QUESTION 7: The k-th smallest item
+----------------------------------
+Write int kthSmallest(TreeNode *root, int k).
+
+Return the k-th smallest item (k = 1 is the smallest). Return -1 if k < 1 or
+k is larger than the number of nodes. Do not change the tree.
+
+Two ways:
+  - Inorder traversal with a counter (pass it by reference, int &count):
+    the k-th node you visit is the answer.
+  - With countNodes: let L = countNodes(left subtree).
+    If k == L + 1 the root is the answer; if k <= L go left;
+    otherwise go right and look for the (k - L - 1)-th smallest there.
+
+Examples (S, inorder 20 30 35 40 45 50 60 65 70 80):
+  kthSmallest(S, 1)  -> 20      kthSmallest(S, 10) -> 80
+  kthSmallest(S, 3)  -> 35      kthSmallest(S, 11) -> -1
+  kthSmallest(S, 6)  -> 50      kthSmallest(S, 0)  -> -1
+
+
+QUESTION 8: Count in a range
+----------------------------
+Write int countInRange(TreeNode *root, int low, int high).
+
+Return how many items x in the BST satisfy low <= x <= high.
+
+Use the BST order to skip subtrees:
+  - if the root's item < low, nothing in the LEFT subtree can be in range;
+  - if the root's item > high, nothing in the RIGHT subtree can be in range;
+  - otherwise count the root and look at both sides.
+
+Examples:
+  countInRange(S, 35, 65)  -> 6    (35 40 45 50 60 65)
+  countInRange(S, 0, 100)  -> 10
+  countInRange(S, 51, 59)  -> 0
+  countInRange(S, 80, 80)  -> 1
+  countInRange(S, 60, 50)  -> 0    (low > high)
+
+
+QUESTION 9: Delete an item from a BST
+-------------------------------------
+Write TreeNode *deleteNode(TreeNode *root, int key).
+
+Delete the node with this key and return the root of the new tree (it can be
+a different node, or NULL). If the key is not in the tree, return the tree
+unchanged. Free the deleted node with delete.
+
+The three cases of the slides:
+  Case 1  a leaf: the parent's pointer becomes NULL.
+  Case 2  one child: the child takes the node's place.
+  Case 3  two children: find the INORDER SUCCESSOR (the leftmost node of the
+          right subtree), copy its item into the node, then delete the
+          successor from the right subtree (it has no left child, so that is
+          case 1 or 2).
+
+Idea: the function returns the new root of the subtree, so a recursive call
+looks like
+    root->leftChildPtr = deleteNode(root->leftChildPtr, key);
+and the parent is updated for free. (The slides do the same with TreeNode *&.)
+
+Examples (results in level order):
+  S delete 20 (leaf)          -> 50 30 70 # 40 60 80 35 45 # 65
+  S delete 60 (right child)   -> 50 30 70 20 40 65 80 # # 35 45
+  S delete 30 (two children)  -> 50 35 70 20 40 60 80 # # # 45 # 65
+  S delete 50 (the root)      -> 60 30 70 20 40 65 80 # # 35 45
+  S delete 99                 -> unchanged
+  8 delete 8                  -> (empty)
+
+
+======================================================================
+                             PART 4: AVL TREE
+======================================================================
+
+An AVL tree is a BST where, at EVERY node, the heights of the left and right
+subtrees differ by at most 1.
+
+
+QUESTION 10: Is it an AVL tree?
+-------------------------------
+Write bool isAVL(TreeNode *root).
+
+Return true if the tree is a BST (use isBST) and every node is balanced.
+
+Be careful: checking only the root is not enough. Checking every node with
+height() works, but calls height again and again. Better: one recursive
+helper that returns the height of a balanced subtree, or -1 if some node in it
+is not balanced (the same trick as fullHeight in the tree examples).
+
+Examples:
+  isAVL(S) -> true
+  isAVL(BST of 1 2 3 inserted in order) -> false    (a chain)
+  isAVL(1 2 3 by level order) -> false              (balanced, but not a BST)
+  isAVL(BST of 50 30 80 20 60 90 10 55) -> false
+      the root is balanced (3 and 3), but 30 is not (2 and 0)
+  isAVL(empty) -> true
+
+
+QUESTION 11: Single rotations
+-----------------------------
+Write TreeNode *rotateRight(TreeNode *k2) and
+      TreeNode *rotateLeft(TreeNode *k1).
+
+Each one returns the new root of the rotated subtree. "Child becomes parent":
+
+  rotateRight(k2):              rotateLeft(k1):
+        k2           k1             k1               k2
+       /  \         /  \           /  \             /  \
+      k1   C  ->   A    k2        A    k2    ->    k1   C
+     /  \              /  \           /  \        /  \
+    A    B            B    C         B    C      A    B
+
+B changes parent. The inorder order (A k1 B k2 C) does not change.
+If k2 has no left child (rotateRight) or k1 has no right child (rotateLeft),
+or the pointer is NULL, return it unchanged.
+
+Be careful with the ORDER of the pointer changes: keep k1 in a variable before
+you change k2->leftChildPtr.
+
+Examples (level order):
+  rotateRight(30 20 10) -> 20 10 30
+  rotateLeft(10 20 30)  -> 20 10 30
+  rotateRight(BST 50 30 70 20 40 10) -> 30 20 50 10 # 40 70  (40 moves under 50)
+
+
+QUESTION 12: AVL insert
+-----------------------
+Write TreeNode *avlInsert(TreeNode *root, int x).
+
+Insert x like a BST (if x is already in the tree, do nothing), then restore
+the AVL property and return the new root.
+
+Recursive insert: after the recursive call returns, you are on the path back
+up from the new node to the root. At each node compute
+    balance = height(left) - height(right)
+  balance > 1  (left too tall):
+      x < left child's item   -> left-left:  rotateRight(root)
+      x > left child's item   -> left-right: left = rotateLeft(left),
+                                             then rotateRight(root)
+  balance < -1 (right too tall): the mirror cases
+      x > right child's item  -> right-right: rotateLeft(root)
+      x < right child's item  -> right-left:  right = rotateRight(right),
+                                              then rotateLeft(root)
+Return what the rotation returns: it is the new root of this subtree.
+
+Examples (level order after inserting the values one by one into an empty tree):
+  30 20 10  -> 20 10 30    (single right rotation)
+  10 20 30  -> 20 10 30    (single left rotation)
+  30 10 20  -> 20 10 30    (double: left-right)
+  10 30 20  -> 20 10 30    (double: right-left)
+  50 30 70 20 10 -> 50 20 70 10 30   (the rotation is at 30, not at the root)
+  1 2 3 4 5 6 7  -> 4 2 6 1 3 5 7    (sorted input still gives a short tree)
+  5 5 5          -> 5
+
+
+COMPILING AND RUNNING
+---------------------
+  make test         all questions
+  make test Q=9     only question 9
+  make run          the playground in main.cpp
+
+If the tests stop in the middle (segmentation fault), the last test name on
+the screen is the one that crashed: usually a NULL pointer used with ->.

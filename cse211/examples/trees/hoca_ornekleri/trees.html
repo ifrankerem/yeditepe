@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree, Binary Tree and Binary Search Tree</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<style>
+:root {
+  --bg: #ffffff; --fg: #16181c; --muted: #5d636d; --line: #d3d7dd; --panel: #f6f7f8;
+  --accent: #1f4e8c; --visited: #e3e5e8; --pick: #d6e3f3; --code-hl: #e9edf3;
+  --font-body: "IBM Plex Sans", Arial, Helvetica, sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.55; margin: 0; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 28px 16px 64px; }
+h1 { font-size: 2rem; margin: 4px 0 8px; }
+h2 { font-size: 1.45rem; margin: 0 0 6px; }
+h2 .lvl { font-size: .8rem; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 1px 7px; margin-left: 8px; vertical-align: 3px; text-transform: uppercase; letter-spacing: .05em; }
+h3 { font-size: 1.05rem; margin: 28px 0 8px; }
+p { margin: 0 0 10px; max-width: 78ch; }
+code { font-family: var(--font-mono); font-size: 0.9em; background: var(--panel); padding: 1px 4px; border-radius: 3px; }
+.topics { font-size: .92rem; color: var(--muted); margin: 0 0 4px; }
+.topics a { color: var(--accent); font-weight: 600; text-decoration: none; margin-right: 12px; }
+.topics a.on { color: var(--fg); text-decoration: underline; text-underline-offset: 4px; }
+
+nav.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 26px; border-bottom: 1px solid var(--line); }
+nav.tabs a { text-decoration: none; color: var(--muted); padding: 10px 14px; border: 1px solid transparent; border-bottom: none; border-radius: 6px 6px 0 0; font-weight: 600; margin-bottom: -1px; }
+nav.tabs a span { font-weight: 400; }
+nav.tabs a[aria-current="page"] { color: var(--fg); border-color: var(--line); background: var(--bg); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.sig { font-family: var(--font-mono); font-size: 0.95rem; background: var(--panel); border: 1px solid var(--line); padding: 8px 12px; border-radius: 4px; overflow-x: auto; white-space: pre; margin: 10px 0 14px; }
+.sig b { font-weight: 600; }
+
+.stepper { border: 1px solid var(--line); border-radius: 6px; margin: 18px 0 8px; }
+.inputs { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; padding: 12px 14px; border-bottom: 1px solid var(--line); background: var(--panel); border-radius: 6px 6px 0 0; }
+.inputs label { display: flex; flex-direction: column; font-size: 0.8rem; color: var(--muted); gap: 3px; font-weight: 600; }
+.inputs label.grow { flex: 1; min-width: 220px; }
+.inputs input { font-family: var(--font-mono); font-size: 0.92rem; padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--fg); min-width: 70px; }
+.inputs input.short { width: 90px; }
+.inputs .err { color: var(--fg); font-weight: 600; font-size: .88rem; align-self: center; }
+button { font: 600 0.88rem var(--font-body); padding: 7px 12px; border-radius: 4px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+button:disabled { opacity: 0.45; cursor: default; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.controls .count { margin-left: auto; color: var(--muted); font-family: var(--font-mono); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 545px); gap: 18px; padding: 14px; }
+@media (max-width: 900px) { .stage { grid-template-columns: minmax(0, 1fr); } }
+.explain { min-height: 4.6em; margin-bottom: 8px; }
+.state { font-family: var(--font-mono); font-size: 0.88rem; background: var(--panel); border-radius: 4px; padding: 6px 10px; margin-bottom: 8px; white-space: pre-wrap; }
+.diagram { padding: 10px 0 4px; overflow-x: auto; }
+.diagram svg { display: block; max-width: 100%; height: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
+.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; vertical-align: -2px; margin-right: 5px; border: 2px solid var(--fg); }
+.legend i.sq { border-radius: 3px; }
+.code { font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.6; border: 1px solid var(--line); border-radius: 4px; padding: 8px 0; overflow-x: auto; align-self: start; }
+.code .ln { display: flex; white-space: pre; padding-right: 10px; }
+.code .ln .no { width: 2.6em; flex: none; text-align: right; padding-right: 12px; color: var(--muted); user-select: none; }
+.code .ln.hl { background: var(--code-hl); box-shadow: inset 3px 0 0 var(--accent); }
+
+table.tests { border-collapse: collapse; font-size: 0.92rem; min-width: 480px; }
+.tablewrap { overflow-x: auto; }
+table.tests th, table.tests td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: middle; }
+table.tests th { background: var(--panel); font-weight: 600; }
+table.tests td.mono { font-family: var(--font-mono); font-size: 0.86rem; }
+table.tests button { padding: 4px 10px; font-size: 0.8rem; }
+ul.notes { margin: 0; padding-left: 20px; max-width: 80ch; }
+ul.notes li { margin: 4px 0; }
+.cx { font-family: var(--font-mono); font-size: .88rem; color: var(--muted); margin-top: 8px; }
+
+/* ---- diagram pieces (HTML) ---- */
+.dia-row { display: flex; gap: 28px; align-items: flex-end; flex-wrap: wrap; }
+.dia-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.dlabel { font-size: .78rem; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+.ops { font-family: var(--font-mono); font-size: .84rem; display: flex; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 12px; }
+.ops .op { color: #9aa0a8; padding-bottom: 1px; }
+.ops .op.done { color: var(--muted); }
+.ops .op.cur { color: var(--fg); font-weight: 600; border-bottom: 2px solid var(--accent); }
+.cells { display: flex; gap: 6px; flex-wrap: wrap; padding: 6px 4px 0; }
+.cw { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 44px; }
+.cell { width: 44px; height: 44px; border: 2px solid var(--fg); border-radius: 4px; background: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; }
+.cell.visited { background: var(--visited); }
+.cell.pick { background: var(--pick); }
+.cell.dim { border: 2px dashed #b4b8be; color: #b4b8be; }
+.cell.blank { border-color: var(--line); }
+.cell.cur { outline: 4px solid var(--accent); outline-offset: 3px; }
+.cell.check { outline: 2.5px dashed var(--accent); outline-offset: 3px; }
+.cw .ix { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+.cw .lab { font-size: 12px; font-weight: 600; color: var(--accent); min-height: 16px; }
+.pile-w { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.pile { display: flex; flex-direction: column-reverse; gap: 5px; width: 128px; min-height: 210px; padding: 6px 7px 7px; border: 2px solid var(--fg); border-top: none; border-radius: 0 0 6px 6px; }
+.pile .cell { width: 100%; height: 34px; position: relative; }
+.pile .cell .top { position: absolute; left: calc(100% + 14px); font-size: 12px; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.pile .none { color: var(--muted); font-size: .8rem; text-align: center; padding: 6px; }
+.pile-w .name { font-family: var(--font-mono); font-size: .85rem; color: var(--muted); }
+.pile-gap { margin-right: 40px; }
+
+nav.topics-nav { display: flex; gap: 8px; margin: 22px 0 0; }
+nav.topics-nav a { text-decoration: none; color: var(--fg); font-weight: 700; padding: 9px 18px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+nav.topics-nav a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+.topic-intro { margin: 18px 0 0; color: var(--muted); }
+nav.tabs.sub { margin-top: 12px; }
+.cxline { font-family: var(--font-mono); font-size: .95rem; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 8px 12px; display: inline-block; }
+.pile.wide { width: auto; min-width: 148px; min-height: 120px; }
+.pile.wide .cell { white-space: nowrap; padding: 0 10px; }
+.pile.wide .cell { font-family: var(--font-mono); font-size: 12px; font-weight: 600; }
+.dia-row.top { align-items: flex-start; }
+.empty-row { color: var(--muted); font-size: .85rem; padding: 8px 4px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Tree, binary tree and binary search tree</h1>
+    <p>Three questions per topic. Pick a topic and a question, choose the input and press <b>Next</b> (or the arrow keys) to follow the code step by step.</p>
+  </header>
+  <nav class="topics-nav" aria-label="Topics"></nav>
+  <div id="sections"></div>
+</div>
+<script>
+// ---------- shared helpers ----------
+let __uid = 0; const uid = () => 'u' + (++__uid);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const clone = o => JSON.parse(JSON.stringify(o));
+const C = { fg: '#16181c', muted: '#5d636d', line: '#d3d7dd', accent: '#1f4e8c', visited: '#e3e5e8', pick: '#d6e3f3', dim: '#b4b8be' };
+const SANS = 'IBM Plex Sans, Arial, sans-serif', MONO = 'IBM Plex Mono, Consolas, monospace';
+const list = a => '[' + a.join(', ') + ']';
+
+function parseNums(str, { min = 1, max = 12 } = {}) {
+  const a = String(str).trim().split(/[\s,]+/).filter(Boolean).map(Number);
+  if (a.some(x => !Number.isInteger(x))) throw new Error('Use whole numbers separated by spaces or commas.');
+  if (a.length < min) throw new Error(`Enter at least ${min} number(s).`);
+  if (a.length > max) throw new Error(`Keep it to ${max} numbers or fewer.`);
+  if (a.some(x => Math.abs(x) > 999)) throw new Error('Keep numbers between -999 and 999.');
+  return a;
+}
+function parseInt1(str, lo, hi, name) {
+  const x = Number(String(str).trim());
+  if (!Number.isInteger(x) || x < lo || x > hi) throw new Error(`${name} must be a whole number from ${lo} to ${hi}.`);
+  return x;
+}
+function parseOps(str, spec, max = 30) {
+  const out = [];
+  String(str).split(/[,;\n]+/).map(s => s.trim()).filter(Boolean).forEach(tok => {
+    const [w, a] = tok.split(/\s+/);
+    const key = Object.keys(spec).find(k => k.toLowerCase() === w.toLowerCase() || (spec[k].alias || []).includes(w.toLowerCase()));
+    if (!key) throw new Error(`Unknown operation "${w}". Use: ${Object.keys(spec).join(', ')}.`);
+    if (spec[key].arg) {
+      const x = Number(a);
+      if (!Number.isInteger(x) || Math.abs(x) > 999) throw new Error(`"${key}" needs a whole number, e.g. "${key} 5".`);
+      out.push({ op: key, val: x, label: `${key} ${x}` });
+    } else {
+      if (a !== undefined) throw new Error(`"${key}" takes no value.`);
+      out.push({ op: key, label: key });
+    }
+  });
+  if (!out.length) throw new Error('Enter at least one operation.');
+  if (out.length > max) throw new Error(`Keep it to ${max} operations or fewer.`);
+  return out;
+}
+
+// ---------- shared diagram pieces ----------
+const opsHTML = (ops, cur) => `<div class="ops">${ops.map((o, k) => `<span class="op ${k < cur ? 'done' : ''} ${k === cur ? 'cur' : ''}">${esc(o.label)}</span>`).join('')}</div>`;
+// items: [{t, kind:'visited'|'pick'|'dim'|'blank', ring:'cur'|'check', ix, lab}]
+const cellsHTML = items => `<div class="cells">${items.map(it => `<div class="cw"><div class="cell ${it.kind || ''} ${it.ring || ''}">${it.t ?? ''}</div>${it.ix != null ? `<div class="ix">${it.ix}</div>` : ''}${it.lab !== undefined ? `<div class="lab">${it.lab || ''}</div>` : ''}</div>`).join('')}</div>`;
+// items bottom -> top
+const pileHTML = (items, name, gap = true) => `<div class="pile-w ${gap ? 'pile-gap' : ''}"><div class="pile">${items.length ? items.map((it, k) => `<div class="cell ${it.kind || ''} ${it.ring || ''}">${it.t}${k === items.length - 1 ? '<span class="top">← top</span>' : ''}</div>`).join('') : '<div class="none">empty</div>'}</div><div class="name">${name}</div></div>`;
+
+function legendHTML(items) {
+  return '<div class="legend">' + items.map(([k, t, shape]) => {
+    const st = k === 'cur' ? `border:4px solid ${C.accent}` : k === 'check' ? `border:2px dashed ${C.accent}` : k === 'pick' ? `background:${C.pick}` : k === 'visited' ? `background:${C.visited}` : k === 'dim' ? `border:2px dashed ${C.dim}` : k === 'badge' ? `background:${C.accent};border-color:${C.accent}` : k === 'bold' ? `border:none;border-radius:0;height:4px;width:18px;background:${C.accent};vertical-align:3px` : '';
+    return `<span><i class="${shape === 'sq' ? 'sq' : ''}" style="${st}"></i>${t}</span>`;
+  }).join('') + '</div>';
+}
+
+// lines may end with  //#key  — stripped for display, used to highlight
+function parseCode(src) {
+  const lines = [], map = {};
+  src.replace(/^\n/, '').replace(/\s+$/, '').split('\n').forEach((l, i) => {
+    const m = l.match(/\s*\/\/#([\w,]+)\s*$/);
+    if (m) { m[1].split(',').forEach(k => (map[k] = map[k] || []).push(i + 1)); l = l.slice(0, m.index); }
+    lines.push(l);
+  });
+  return { lines, map };
+}
+
+// ---------- page / stepper ----------
+function buildSection(sec, P, qi) {
+  const code = parseCode(P.code);
+  const q = 'q' + qi;
+  sec.innerHTML = `
+    <h2>Q${qi + 1}. ${P.title}<span class="lvl">${P.level}</span></h2>
+    <div class="sig">${P.sig}</div>
+    ${P.statement}
+    <h3>Example</h3>
+    <div class="tablewrap"><table class="tests"></table></div>
+    <h3>Solution</h3>
+    <div class="stepper">
+      <form class="inputs" novalidate>
+        ${P.inputs.map(f => `<label class="${f.short ? '' : 'grow'}">${esc(f.label)}<input data-k="${f.key}" class="${f.short ? 'short' : ''}" value="${esc(f.value)}" spellcheck="false" autocomplete="off"></label>`).join('')}
+        <button type="submit" class="primary">Load</button>
+      </form>
+      <div class="controls">
+        <button type="button" data-a="reset">Start</button>
+        <button type="button" data-a="prev">Back</button>
+        <button type="button" data-a="next" class="primary">Next</button>
+        <span class="count"></span>
+      </div>
+      <div class="stage">
+        <div style="min-width:0">
+          <p class="explain" aria-live="polite"></p>
+          <div class="state"></div>
+          <div class="diagram"></div>
+          ${legendHTML(P.legend)}
+        </div>
+        <div class="code">${code.lines.map((l, i) => `<div class="ln" data-l="${i + 1}"><span class="no">${i + 1}</span><span>${esc(l) || ' '}</span></div>`).join('')}</div>
+      </div>
+    </div>
+    <h3>Complexity</h3>
+    <p class="cxline">${P.cx}</p>`;
+  const $ = s => sec.querySelector(s);
+  const S = { steps: [], i: 0 };
+  const lineEls = [...sec.querySelectorAll('.code .ln')];
+
+  function go(i) {
+    S.i = Math.max(0, Math.min(S.steps.length - 1, i));
+    const s = S.steps[S.i];
+    $('.explain').innerHTML = s.msg;
+    $('.state').textContent = s.error ? '' : P.state(s);
+    $('.state').style.display = s.error ? 'none' : '';
+    $('.diagram').innerHTML = s.error ? '' : P.render(s);
+    const keys = s.line == null ? [] : [].concat(s.line);
+    const hl = new Set(keys.flatMap(k => { if (!code.map[k]) console.warn('missing marker', k); return code.map[k] || []; }));
+    lineEls.forEach(el => el.classList.toggle('hl', hl.has(+el.dataset.l)));
+    $('.count').textContent = `Step ${S.i + 1} / ${S.steps.length}`;
+    $('[data-a=prev]').disabled = $('[data-a=reset]').disabled = S.i === 0;
+    $('[data-a=next]').disabled = S.i === S.steps.length - 1;
+  }
+  function load() {
+    const vals = {};
+    P.inputs.forEach(f => vals[f.key] = $(`[data-k="${f.key}"]`).value);
+    try { S.steps = P.build(vals); }
+    catch (e) { S.steps = [{ error: true, msg: `<b>Input problem:</b> ${esc(e.message)}` }]; }
+    go(0);
+  }
+  $('form').addEventListener('submit', e => { e.preventDefault(); load(); });
+  $('[data-a=next]').onclick = () => go(S.i + 1);
+  $('[data-a=prev]').onclick = () => go(S.i - 1);
+  $('[data-a=reset]').onclick = () => go(0);
+
+  // example table: results computed by running the same trace
+  const t = $('table.tests');
+  t.innerHTML = `<tr><th>${P.exHead[0]}</th><th>${P.exHead[1]}</th><th></th></tr>` + P.examples.map((ex, k) => {
+    const steps = P.build(ex.vals);
+    return `<tr><td class="mono">${esc(ex.call)}</td><td class="mono">${esc(steps[steps.length - 1].out)}</td><td><button type="button" data-row="${k}">Trace</button></td></tr>`;
+  }).join('');
+  t.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const ex = P.examples[+b.dataset.row];
+    Object.entries(ex.vals).forEach(([k, v]) => $(`[data-k="${k}"]`).value = v);
+    load();
+    $('.stepper').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  });
+  load();
+  return { go: d => go(S.i + d) };
+}
+
+function initPage(topics) {
+  const tnav = document.querySelector('nav.topics-nav'), main = document.getElementById('sections');
+  const api = {}, firstOf = {}, lastOf = {};
+  topics.forEach(T => {
+    const block = document.createElement('div');
+    block.dataset.topic = T.key;
+    block.innerHTML = `<p class="topic-intro">${T.intro}</p><nav class="tabs sub" aria-label="${T.name} questions"></nav>`;
+    main.appendChild(block);
+    tnav.insertAdjacentHTML('beforeend', `<a href="#${T.key}" data-topic="${T.key}">${T.name}</a>`);
+    const sub = block.querySelector('nav.sub');
+    T.problems.forEach((P, k) => {
+      const id = T.key + '-' + P.id;
+      sub.insertAdjacentHTML('beforeend', `<a href="#${id}" data-tab="${id}">Q${k + 1} <span>${P.tab}</span></a>`);
+      const sec = document.createElement('section');
+      sec.dataset.sec = id;
+      block.appendChild(sec);
+      api[id] = buildSection(sec, P, k);
+      api[id].topic = T.key;
+      if (!firstOf[T.key]) firstOf[T.key] = id;
+    });
+    lastOf[T.key] = firstOf[T.key];
+  });
+  let current = firstOf[topics[0].key];
+  function show(q) {
+    if (firstOf[q]) q = lastOf[q];            // a topic name: reopen its last question
+    if (!api[q]) q = firstOf[topics[0].key];
+    current = q;
+    const topic = api[q].topic;
+    lastOf[topic] = q;
+    document.querySelectorAll('[data-topic]').forEach(el => { if (el.tagName === 'DIV') el.hidden = el.dataset.topic !== topic; });
+    tnav.querySelectorAll('a').forEach(a => a.setAttribute('aria-current', a.dataset.topic === topic ? 'page' : 'false'));
+    document.querySelectorAll('section[data-sec]').forEach(s => s.hidden = s.dataset.sec !== q);
+    document.querySelectorAll('nav.sub a').forEach(a => a.setAttribute('aria-current', a.dataset.tab === q ? 'page' : 'false'));
+  }
+  document.querySelectorAll('nav.topics-nav a, nav.sub a').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const q = a.dataset.tab || a.dataset.topic;
+    show(q);
+    try { history.replaceState(null, '', '#' + current); } catch (err) {}
+  }));
+  window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+  let start = current;
+  try { start = location.hash.slice(1) || start; } catch (err) {}
+  show(start);
+  document.addEventListener('keydown', e => {
+    if (e.target.tagName === 'INPUT') return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); api[current].go(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); api[current].go(-1); }
+  });
+}
+
+// ---------- tree helpers ----------
+const NULLS = new Set(['null', 'n', '-', '#', 'x']);
+function uniqueCheck(vals) { if (new Set(vals).size !== vals.length) throw new Error('Use different numbers so each node is easy to follow.'); }
+const heightOf = (T, id) => id == null ? 0 : 1 + Math.max(heightOf(T, T.nodes[id].l), heightOf(T, T.nodes[id].r));
+
+// level order, LeetCode style: "1 2 3 null 4"
+function parseBT(str, { max = 10, levels = 4 } = {}) {
+  const tok = String(str).trim().split(/[\s,]+/).filter(Boolean);
+  if (!tok.length) throw new Error('Enter the tree in level order, e.g. 1 2 3 null 4.');
+  const nums = tok.map(t => {
+    if (NULLS.has(t.toLowerCase())) return null;
+    if (!/^-?\d+$/.test(t)) throw new Error(`"${t}" is not a whole number or null.`);
+    const x = Number(t);
+    if (Math.abs(x) > 99) throw new Error('Keep values between -99 and 99.');
+    return x;
+  });
+  if (nums[0] === null) throw new Error('The root cannot be null.');
+  const nodes = {}; let id = 0;
+  const mk = v => { const k = id++; nodes[k] = { v, l: null, r: null }; return k; };
+  const root = mk(nums[0]), q = [root]; let i = 1;
+  while (q.length && i < nums.length) {
+    const p = q.shift();
+    if (i < nums.length) { if (nums[i] !== null) { nodes[p].l = mk(nums[i]); q.push(nodes[p].l); } i++; }
+    if (i < nums.length) { if (nums[i] !== null) { nodes[p].r = mk(nums[i]); q.push(nodes[p].r); } i++; }
+  }
+  if (nums.slice(i).some(x => x !== null)) throw new Error('Some values have no parent. Check the nulls in your level order.');
+  const T = { nodes, root };
+  if (id > max) throw new Error(`Keep it to ${max} nodes or fewer.`);
+  uniqueCheck(Object.values(nodes).map(n => n.v));
+  if (heightOf(T, root) > levels) throw new Error(`Keep the tree to ${levels} levels or fewer.`);
+  return T;
+}
+function buildBST(keys) {
+  const nodes = {}, T = { nodes, root: null };
+  keys.forEach((v, k) => {
+    nodes[k] = { v, l: null, r: null };
+    if (T.root == null) { T.root = k; return; }
+    let c = T.root;
+    for (;;) { const side = v < nodes[c].v ? 'l' : 'r'; if (nodes[c][side] == null) { nodes[c][side] = k; break; } c = nodes[c][side]; }
+  });
+  return T;
+}
+function parseBSTKeys(str, { min = 1, max = 9 } = {}) {
+  const keys = parseNums(str, { min, max });
+  if (keys.some(x => Math.abs(x) > 99)) throw new Error('Keep values between -99 and 99.');
+  uniqueCheck(keys);
+  const T = buildBST(keys);
+  if (heightOf(T, T.root) > 5) throw new Error('This insertion order makes the tree more than 5 levels deep. Mix the order up a little (e.g. start with a middle value).');
+  return { keys, T };
+}
+function serialize(T) {
+  const out = [], q = [T.root];
+  while (q.length) {
+    const id = q.shift();
+    if (id == null) { out.push('null'); continue; }
+    out.push(T.nodes[id].v); q.push(T.nodes[id].l, T.nodes[id].r);
+  }
+  while (out[out.length - 1] === 'null') out.pop();
+  return out.join(' ');
+}
+const subtree = (T, id) => { const out = []; const go = i => { if (i == null) return; out.push(i); go(T.nodes[i].l); go(T.nodes[i].r); }; go(id); return out; };
+
+// ---------- tree drawing: pointer-based nodes, as on the slides ----------
+//  +-----------------------------+
+//  |            item             |
+//  +--------------+--------------+
+//  | leftChildPtr | rightChildPtr|
+//  +--------------+--------------+
+function layoutBT(T) {   // x = position in inorder, y = depth
+  const pos = {}; let rank = 0;
+  const go = (id, d) => { if (id == null) return; const n = T.nodes[id]; go(n.l, d + 1); pos[id] = { s: rank++, d }; go(n.r, d + 1); };
+  go(T.root, 0); return pos;
+}
+// o: {cls:{id:'done'|'new'|'del'}, ring:{id:'cur'|'check'}, badge:{id:text}, ptrs:{name:id|'ghost'},
+//     bold:[childId], ghost:{parent, side:'l'|'r', ring:'cur'|'check'|null}  (ghost = a NULL pointer cell the code is looking at)}
+function drawTree(T, o = {}) {
+  const W = 76, H = 50, HT = 25, GAP = 50, LH = 98, X0 = 60, Y0 = 72, R = 4;
+  const pos = layoutBT(T), P = {};
+  Object.entries(pos).forEach(([id, p]) => P[id] = { x: X0 + p.s * GAP, y: Y0 + p.d * LH });
+  const xs = Object.values(P).map(p => p.x), ys = Object.values(P).map(p => p.y);
+  const width = Math.max(320, Math.max(X0, ...xs) + W / 2 + 34), height = Math.max(Y0, ...ys) + H + 36;
+  const bold = new Set(o.bold || []), cls = o.cls || {}, ring = o.ring || {}, badge = o.badge || {};
+  const m1 = uid(), m2 = uid();
+  let s = `<svg viewBox="0 0 ${width} ${height}" width="${width}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Binary tree">
+    <defs><marker id="${m1}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${C.fg}"/></marker>
+    <marker id="${m2}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${C.accent}"/></marker></defs>`;
+  // the external pointer "root"
+  const rx = T.root != null ? P[T.root].x : X0;
+  s += `<text x="${rx - 18}" y="${27}" text-anchor="end" font-family="${MONO}" font-size="13" fill="${C.muted}">root</text>
+        <rect x="${rx - 10}" y="13" width="20" height="20" rx="2" fill="#fff" stroke="${C.fg}" stroke-width="2"/>`;
+  if (T.root != null) s += `<circle cx="${rx}" cy="23" r="3.5" fill="${C.fg}"/><line x1="${rx}" y1="23" x2="${rx}" y2="${Y0 - 3}" stroke="${C.fg}" stroke-width="1.8" marker-end="url(#${m1})"/>`;
+  else s += `<text x="${rx}" y="28" text-anchor="middle" font-family="${MONO}" font-size="13" fill="${C.muted}">∅</text>`;
+  const cellX = (p, side) => side === 'l' ? p.x - W / 4 : p.x + W / 4;
+  // links: from the pointer cell's dot to the top of the child
+  Object.keys(P).forEach(id => ['l', 'r'].forEach(side => {
+    const c = T.nodes[id][side]; if (c == null || !P[c]) return;
+    const a = P[id], b = P[c], bb = bold.has(c);
+    s += `<line x1="${cellX(a, side)}" y1="${a.y + HT + (H - HT) / 2}" x2="${b.x}" y2="${b.y - 3}" fill="none" stroke="${bb ? C.accent : C.fg}" stroke-width="${bb ? 4 : 1.8}" marker-end="url(#${bb ? m2 : m1})"/>`;
+  }));
+  Object.keys(P).forEach(id => {
+    const p = P[id], c = cls[id], del = c === 'del', n = T.nodes[id];
+    const fill = c === 'done' ? C.visited : c === 'new' ? C.pick : '#fff', stroke = del ? C.dim : C.fg, dash = del ? 'stroke-dasharray="5 4"' : '';
+    const L = p.x - W / 2;
+    if (ring[id] === 'cur') s += `<rect x="${L - 6}" y="${p.y - 6}" width="${W + 12}" height="${H + 12}" rx="8" fill="none" stroke="${C.accent}" stroke-width="4"/>`;
+    if (ring[id] === 'check') s += `<rect x="${L - 6}" y="${p.y - 6}" width="${W + 12}" height="${H + 12}" rx="8" fill="none" stroke="${C.accent}" stroke-width="2.5" stroke-dasharray="5 4"/>`;
+    s += `<rect x="${L}" y="${p.y}" width="${W}" height="${H}" rx="${R}" fill="${fill}" stroke="${stroke}" stroke-width="2" ${dash}/>
+      <line x1="${L}" y1="${p.y + HT}" x2="${L + W}" y2="${p.y + HT}" stroke="${stroke}" stroke-width="1.5"/>
+      <line x1="${p.x}" y1="${p.y + HT}" x2="${p.x}" y2="${p.y + H}" stroke="${stroke}" stroke-width="1.5"/>
+      <text x="${p.x}" y="${p.y + HT / 2 + 5.5}" text-anchor="middle" font-family="${SANS}" font-size="15" font-weight="700" fill="${del ? C.dim : C.fg}">${n.v}</text>`;
+    ['l', 'r'].forEach(side => {
+      const cx = cellX(p, side), cy = p.y + HT + (H - HT) / 2;
+      s += n[side] == null
+        ? `<text x="${cx}" y="${cy + 5}" text-anchor="middle" font-family="${MONO}" font-size="13" fill="${C.muted}">∅</text>`
+        : `<circle cx="${cx}" cy="${cy}" r="3.5" fill="${del ? C.dim : C.fg}"/>`;
+    });
+    if (badge[id] != null) {
+      const t = String(badge[id]), w = 10 + t.length * 7.5;
+      s += `<rect x="${L + W - 10}" y="${p.y - 11}" width="${w}" height="18" rx="4" fill="${C.accent}"/><text x="${L + W - 10 + w / 2}" y="${p.y + 2}" text-anchor="middle" font-family="${MONO}" font-size="12" font-weight="600" fill="#fff">${esc(t)}</text>`;
+    }
+  });
+  // a NULL pointer cell being looked at
+  let G = null;
+  if (o.ghost && P[o.ghost.parent]) {
+    const p = P[o.ghost.parent], gx = o.ghost.side === 'l' ? p.x - W / 2 : p.x;
+    G = { x: gx + W / 4, y: p.y + H };
+    if (o.ghost.ring) s += `<rect x="${gx - 4}" y="${p.y + HT - 4}" width="${W / 2 + 8}" height="${H - HT + 8}" rx="5" fill="none" stroke="${C.accent}" stroke-width="${o.ghost.ring === 'cur' ? 3.5 : 2.5}" ${o.ghost.ring === 'check' ? 'stroke-dasharray="5 4"' : ''}/>`;
+  }
+  // variable names, under the node they point to
+  const groups = {};
+  Object.entries(o.ptrs || {}).forEach(([nm, id]) => { if (id == null) return; (groups[id] = groups[id] || []).push(nm); });
+  Object.entries(groups).forEach(([id, names]) => {
+    const p = id === 'ghost' ? G : P[id] && { x: P[id].x, y: P[id].y + H }; if (!p) return;
+    s += `<text x="${p.x}" y="${p.y + 19}" text-anchor="middle" font-family="${SANS}" font-size="12.5" font-weight="600" fill="${C.accent}" stroke="#fff" stroke-width="4" paint-order="stroke">${names.join(', ')}</text>`;
+  });
+  return s + '</svg>';
+}
+const rings = s => { const r = {}; if (s.check != null) r[s.check] = 'check'; if (s.cur != null) r[s.cur] = 'cur'; return r; };
+const framesHTML = frames => pileHTML(frames.map((f, k) => ({ t: esc(f.t), kind: k === frames.length - 1 ? 'pick' : '' })), 'call stack', true).replace('class="pile"', 'class="pile wide"');
+const rowHTML = (label, vals, o = {}) => `<div><div class="dlabel">${label}</div>${vals.length ? cellsHTML(vals.map((x, j) => ({ t: x, ...(o.cell ? o.cell(x, j) : {}) }))) : '<div class="empty-row">(empty)</div>'}</div>`;
+const treeRow = (svg, ...cols) => `<div class="dia-row top">${svg}${cols.join('')}</div>`;
+const callsLine = st => st.length ? st.map(f => f.t).join(' → ') : '(none)';
+
+const NODE_DEF = 'typedef int TreeItemType;\n\nstruct TreeNode{\n   TreeItemType item;        // data portion\n   TreeNode *leftChildPtr;   // pointer to left child\n   TreeNode *rightChildPtr;  // pointer to right child\n};\n\n';
+const BT_INPUT = 'tree in level order (null = no child)';
+const BST_INPUT = 'keys, in the order they are inserted';
+const PTR = { l: 'leftChildPtr', r: 'rightChildPtr' };
+
+// One recursive call on the left child, one on the right, then combine the two answers.
+// Used by countNodes, height and countLeaves.
+function traceLR(T, c) {
+  const V = id => T.nodes[id].v, steps = [], stack = [], cls = {}, badge = {}, part = {};
+  const snap = (line, msg, x = {}) => { const st = { line, msg, T, stack: stack.map(f => ({ ...f })), cls: { ...cls }, badge: { ...badge }, part: clone(part), ...x }; steps.push(st); return st; };
+  snap(null, c.intro(V(T.root)));
+  const rec = id => {
+    const n = T.nodes[id], val = n.v, f = `${c.fn}(${val})`;
+    stack.push({ id, t: f }); part[id] = {};
+    if (n.l == null && n.r == null) {
+      const r = c.leafVal; badge[id] = r; cls[id] = 'done';
+      snap(c.leafLines, `<code>${f}</code>: treePtr is not NULL. ${c.leafMsg(val, r)}`, { cur: id });
+      stack.pop(); delete part[id]; return r;
+    }
+    const side = (key, pre, lines) => {
+      const ch = n[key], word = key === 'l' ? 'left' : 'right', ptr = c.ptrText(key);
+      if (ch == null) { snap(lines.concat(c.nullLines), pre + `<code>${ptr}</code> is NULL, so <code>${c.fn}(NULL)</code> returns 0 at once (the base case).`, { cur: id, ghost: { parent: id, side: key, ring: 'cur' } }); return 0; }
+      snap(lines, pre + `Call <code>${c.fn}(${ptr})</code> for the ${word} subtree, whose root is ${V(ch)}.`, { cur: id, check: ch });
+      return rec(ch);
+    };
+    const a = side('l', `<code>${f}</code>: treePtr is not NULL. `, c.leftLines);
+    part[id].a = a;
+    const b = side('r', `Back in <code>${f}</code>: the left call returned ${a}. `, c.rightLines);
+    part[id].b = b;
+    const r = c.comb(a, b); badge[id] = r; cls[id] = 'done';
+    snap(c.retLinesFn ? c.retLinesFn(a, b, r) : c.retLines, `Back in <code>${f}</code>: the right call returned ${b}. ${c.retMsg(val, a, b, r)}`, { cur: id });
+    stack.pop(); delete part[id]; return r;
+  };
+  const r = rec(T.root);
+  snap(c.outroLine || null, c.outro(r)).out = c.outFn ? c.outFn(r) : String(r);
+  return steps;
+}
+const lrState = s => s.stack.length ? s.stack.map(f => { const p = s.part[f.id] || {}; return `${f.t.padEnd(15)} left = ${p.a ?? '?'}, right = ${p.b ?? '?'}`; }).join('\n') : 'call stack is empty';
+const lrRender = s => treeRow(drawTree(s.T, { cls: s.cls, badge: s.badge, ring: rings(s), ghost: s.ghost, ptrs: s.cur != null ? { treePtr: s.cur } : {} }), framesHTML(s.stack));
+
+// =====================================================================
+// TREE (basics)
+// =====================================================================
+const GT = [
+// ----------------------------------------------------- Q1
+{
+  id: 'count', tab: 'countNodes', level: 'Classic', title: 'Count the nodes of a tree',
+  sig: NODE_DEF + 'int <b>countNodes</b>(TreeNode *treePtr);',
+  statement: `<p>Return how many nodes the tree has. An empty tree (<code>treePtr == NULL</code>) has 0 nodes.</p>
+  <p>Think recursively: the size of a tree is <b>1 (the root) + the size of the left subtree + the size of the right subtree</b>.</p>`,
+  exHead: ['Call (tree in level order)', 'Returned value'],
+  examples: ['1 2 3 4 5 null 6', '8 3 9 1 4', '5'].map(t => ({ call: `countNodes(${t})`, vals: { t } })),
+  inputs: [{ key: 't', label: BT_INPUT, value: '1 2 3 4 5 null 6' }],
+  legend: [['cur', 'current call', 'sq'], ['check', 'child being called', 'sq'], ['visited', 'finished', 'sq'], ['badge', 'value it returned', 'sq'], ['pick', 'top of the call stack', 'sq']],
+  cx: 'Time O(n) · Space O(h) for the call stack (h = height)',
+  code: `
+int countNodes(TreeNode *treePtr){
+   if (treePtr == NULL)                                 //#base
+      return 0;                                         //#base
+   int leftCount = countNodes(treePtr->leftChildPtr);   //#left
+   int rightCount = countNodes(treePtr->rightChildPtr); //#right
+   return 1 + leftCount + rightCount;                   //#ret
+}`,
+  state: lrState, render: lrRender,
+  build: v => traceLR(parseBT(v.t), {
+    fn: 'countNodes', leafVal: 1, ptrText: k => `treePtr->${PTR[k]}`,
+    intro: r => `Each call counts the nodes of one subtree. The first call is <code>countNodes(root)</code>, where the root is ${r}.`,
+    leafLines: ['base', 'left', 'right', 'ret'], leftLines: ['base', 'left'], rightLines: ['right'], retLines: ['ret'], nullLines: ['base'],
+    leafMsg: (v, r) => `Both child pointers are NULL, so both recursive calls return 0 at once. It returns 1 + 0 + 0 = 1.`,
+    comb: (a, b) => 1 + a + b, retMsg: (v, a, b, r) => `It returns 1 + ${a} + ${b} = ${r} (node ${v} itself plus both subtrees).`,
+    outro: r => `The first call has returned: the tree has <b>${r}</b> node(s).`,
+  })
+},
+// ----------------------------------------------------- Q2
+{
+  id: 'height', tab: 'height', level: 'Easy', title: 'Height of a tree',
+  sig: NODE_DEF + 'int <b>height</b>(TreeNode *treePtr);',
+  statement: `<p>Return the <b>height</b> of the tree: the number of nodes on the longest path from the root to a leaf. An empty tree has height 0 and a single node has height 1.</p>
+  <p>Use the recursive definition: <code>height(T) = 1 + max{height(T<sub>L</sub>), height(T<sub>R</sub>)}</code>.</p>`,
+  exHead: ['Call (tree in level order)', 'Returned value'],
+  examples: ['1 2 3 4 5 null 6', '1 2 null 3 null 4', '6 7 8'].map(t => ({ call: `height(${t})`, vals: { t } })),
+  inputs: [{ key: 't', label: BT_INPUT, value: '1 2 3 4 5 null 6' }],
+  legend: [['cur', 'current call', 'sq'], ['check', 'child being called', 'sq'], ['visited', 'finished', 'sq'], ['badge', 'height it returned', 'sq'], ['pick', 'top of the call stack', 'sq']],
+  cx: 'Time O(n) · Space O(h) for the call stack',
+  code: `
+int height(TreeNode *treePtr){
+   if (treePtr == NULL)                                 //#base
+      return 0;                                         //#base
+   int leftH = height(treePtr->leftChildPtr);           //#left
+   int rightH = height(treePtr->rightChildPtr);         //#right
+   return 1 + max(leftH, rightH);                       //#ret
+}`,
+  state: lrState, render: lrRender,
+  build: v => traceLR(parseBT(v.t), {
+    fn: 'height', leafVal: 1, ptrText: k => `treePtr->${PTR[k]}`,
+    intro: r => `Each call answers "how tall is the subtree under this node?". The first call is <code>height(root)</code>, where the root is ${r}.`,
+    leafLines: ['base', 'left', 'right', 'ret'], leftLines: ['base', 'left'], rightLines: ['right'], retLines: ['ret'], nullLines: ['base'],
+    leafMsg: () => `It is a leaf: both calls return 0, so it returns 1 + max(0, 0) = 1.`,
+    comb: (a, b) => 1 + Math.max(a, b), retMsg: (v, a, b, r) => `It returns 1 + max(${a}, ${b}) = ${r}: the taller subtree plus node ${v} itself.`,
+    outro: r => `The first call has returned: the height of the tree is <b>${r}</b>.`,
+  })
+},
+// ----------------------------------------------------- Q3
+{
+  id: 'level', tab: 'levelOrder', level: 'Easy', title: 'Print the tree level by level',
+  sig: NODE_DEF + 'void <b>levelOrder</b>(TreeNode *treePtr);',
+  statement: `<p>Print the values <b>level by level</b>: first the root (level 1), then the nodes on level 2 from left to right, then level 3, and so on. This is called <b>level-order</b> or <b>breadth-first</b> traversal.</p>
+  <p>A queue does the job: take a node from the front, print it, and add its children at the back. Use the <code>Queue</code> class (<code>enqueue</code>, <code>dequeue</code>, <code>isEmpty</code>) with <code>QueueItemType</code> = <code>TreeNode*</code>.</p>`,
+  exHead: ['Call (tree in level order)', 'Printed'],
+  examples: ['1 2 3 4 5 null 6', '10 20 30 null 40 50', '7 3 9 1 5 8'].map(t => ({ call: `levelOrder(${t})`, vals: { t } })),
+  inputs: [{ key: 't', label: BT_INPUT, value: '1 2 3 4 5 null 6' }],
+  legend: [['cur', 'cur (just dequeued)', 'sq'], ['pick', 'waiting in the queue', 'sq'], ['visited', 'printed', 'sq']],
+  cx: 'Time O(n) · Space O(n) for the queue',
+  code: `
+void levelOrder(TreeNode *treePtr){
+   if (treePtr == NULL)                         //#empty
+      return;                                   //#empty
+   Queue aQueue;                                //#init
+   aQueue.enqueue(treePtr);                     //#init
+   TreeNode *cur;
+   while (aQueue.dequeue(cur)){                 //#deq
+      cout << cur->item << " ";                 //#print
+      if (cur->leftChildPtr != NULL)            //#enql
+         aQueue.enqueue(cur->leftChildPtr);     //#enql
+      if (cur->rightChildPtr != NULL)           //#enqr
+         aQueue.enqueue(cur->rightChildPtr);    //#enqr
+   }
+}`,
+  state: s => `aQueue = ${list(s.q.map(id => s.T.nodes[id].v))}  (front → back)\ncur    = ${s.cur == null ? '-' : s.T.nodes[s.cur].v}\noutput = ${s.pr.join(' ')}`,
+  render(s) {
+    const fresh = new Set(s.fresh || []);
+    const queue = `<div><div class="dlabel">aQueue</div>${s.q.length ? cellsHTML(s.q.map((id, j) => ({ t: s.T.nodes[id].v, kind: 'pick', ring: fresh.has(id) ? 'check' : '', lab: j === 0 ? 'front' : j === s.q.length - 1 ? 'back' : '' }))) : '<div class="empty-row">(empty)</div>'}</div>`;
+    return treeRow(drawTree(s.T, { cls: s.cls, ring: rings(s), ptrs: s.cur != null ? { cur: s.cur } : {} })) +
+      `<div class="dia-col" style="margin-top:10px">${queue}${rowHTML('output', s.pr, { cell: () => ({ kind: 'visited' }) })}</div>`;
+  },
+  build(v) {
+    const T = parseBT(v.t), V = id => T.nodes[id].v;
+    const q = [], out = [], cls = {}, steps = []; let cur = null;
+    const snap = (line, msg, o = {}) => { const x = { line, msg, T, q: [...q], pr: [...out], cls: { ...cls }, cur, ...o }; steps.push(x); return x; };
+    q.push(T.root); cls[T.root] = 'new';
+    snap(['empty', 'init'], `treePtr is not NULL. The root ${V(T.root)} is enqueued. The queue holds the nodes that are waiting to be printed.`, { fresh: [T.root] });
+    while (q.length) {
+      cur = q.shift(); out.push(V(cur)); cls[cur] = 'done';
+      const n = T.nodes[cur], kids = [n.l, n.r].filter(x => x != null);
+      if (!kids.length) { snap(['deq', 'print', 'enql', 'enqr'], `<code>dequeue(cur)</code> gives ${V(cur)} (the node that waited longest). Print ${V(cur)}. Both child pointers are NULL, so nothing is enqueued.`); continue; }
+      snap(['deq', 'print'], `<code>dequeue(cur)</code> gives ${V(cur)} (the node that waited longest). Print ${V(cur)}.`);
+      kids.forEach(c => { q.push(c); cls[c] = 'new'; });
+      const what = n.l != null && n.r != null ? `Both children, ${V(n.l)} then ${V(n.r)}, are enqueued` : n.l != null ? `Only the left child ${V(n.l)} exists, so it is enqueued` : `Only the right child ${V(n.r)} exists, so it is enqueued`;
+      snap(['enql', 'enqr'], `${what} at the back. They are printed after every node already waiting, so one level is finished before the next one starts.`, { fresh: kids });
+    }
+    cur = null;
+    snap('deq', `<code>dequeue</code> fails because the queue is empty, so the loop ends. Printed: <code>${out.join(' ')}</code>.`).out = out.join(' ');
+    return steps;
+  }
+},
+// ----------------------------------------------------- Q4
+{
+  id: 'full', tab: 'isFull', level: 'Medium', title: 'Is it a full binary tree?',
+  sig: NODE_DEF + 'bool <b>isFull</b>(TreeNode *root);',
+  statement: `<p>In a <b>full binary tree</b> of height h, every node above level h has two children, so all leaves are on the last level and no nodes are missing. Return <code>true</code> if the tree is full. An empty tree is full.</p>
+  <p>Use the recursive definition: a tree is full if <b>both subtrees are full and have the same height</b>. The helper <code>fullHeight</code> returns the height of a full subtree, or <code>-1</code> as soon as something is not full.</p>`,
+  exHead: ['Call (tree in level order)', 'Returned value'],
+  examples: ['1 2 3 4 5 6 7', '1 2 3 4 5', '1 2 3'].map(t => ({ call: `isFull(${t})`, vals: { t } })),
+  inputs: [{ key: 't', label: BT_INPUT, value: '1 2 3 4 5 6 7' }],
+  legend: [['cur', 'current call', 'sq'], ['check', 'child being called', 'sq'], ['visited', 'finished', 'sq'], ['badge', 'height, or -1 = not full', 'sq'], ['pick', 'top of the call stack', 'sq']],
+  cx: 'Time O(n) · Space O(h) for the call stack',
+  code: `
+int fullHeight(TreeNode *treePtr){
+   if (treePtr == NULL)                                 //#base
+      return 0;                                         //#base
+   int leftH = fullHeight(treePtr->leftChildPtr);       //#left
+   int rightH = fullHeight(treePtr->rightChildPtr);     //#right
+   if (leftH == -1 || rightH == -1 || leftH != rightH)  //#bad
+      return -1;                                        //#bad
+   return leftH + 1;                                    //#ret
+}
+
+bool isFull(TreeNode *root){
+   return fullHeight(root) != -1;                       //#top
+}`,
+  state: lrState, render: lrRender,
+  build: v => traceLR(parseBT(v.t), {
+    fn: 'fullHeight', leafVal: 1, ptrText: k => `treePtr->${PTR[k]}`,
+    intro: r => `<code>isFull(root)</code> calls <code>fullHeight(root)</code>, where the root is ${r}. Each call returns the height of its subtree if that subtree is full, or -1 if it is not.`,
+    leafLines: ['base', 'left', 'right', 'bad', 'ret'], leftLines: ['base', 'left'], rightLines: ['right'], nullLines: ['base'],
+    leafMsg: () => `It is a leaf: both calls return 0. The heights are equal, so a single node is full: return 0 + 1 = 1.`,
+    comb: (a, b) => (a === -1 || b === -1 || a !== b) ? -1 : a + 1,
+    retLinesFn: (a, b, r) => r === -1 ? ['bad'] : ['bad', 'ret'],
+    retMsg: (v, a, b, r) => r !== -1 ? `Both subtrees are full and have the same height ${a}, so return ${a} + 1 = ${r}.`
+      : (a === -1 || b === -1) ? `A subtree returned -1, so it is not full, and neither is this one: return -1.`
+      : `The heights are different (${a} ≠ ${b}), so a node is missing somewhere: return -1.`,
+    outro: r => `<code>fullHeight(root)</code> returned ${r}, so <code>isFull</code> returns <b>${r !== -1}</b>.${r !== -1 ? ` (It is a full binary tree of height ${r}, with 2<sup>${r}</sup> − 1 = ${2 ** r - 1} nodes.)` : ''}`,
+    outroLine: 'top', outFn: r => String(r !== -1),
+  })
+}
+];
+
+// =====================================================================
+// BINARY TREE
+// =====================================================================
+const BT = [
+// ----------------------------------------------------- Q1
+{
+  id: 'trav', tab: 'traversals', level: 'Classic', title: 'Preorder, inorder and postorder traversal',
+  sig: NODE_DEF + 'void <b>preorder</b>(TreeNode *treePtr);\nvoid <b>inorder</b>(TreeNode *treePtr);\nvoid <b>postorder</b>(TreeNode *treePtr);',
+  statement: `<p>Print every value of a binary tree. The three traversals only differ in <b>when the node is visited</b>:</p>
+  <ul class="notes"><li><b>preorder</b>: the node, then its left subtree, then its right subtree</li><li><b>inorder</b>: left subtree, the node, right subtree</li><li><b>postorder</b>: left subtree, right subtree, the node</li></ul>
+  <p style="margin-top:10px">Choose the order with the <code>order</code> box (<code>pre</code>, <code>in</code> or <code>post</code>).</p>`,
+  exHead: ['Call (tree in level order)', 'Printed'],
+  examples: [['pre', 'preorder'], ['in', 'inorder'], ['post', 'postorder']].map(([o, f]) => ({ call: `${f}(1 2 3 4 5 null 6)`, vals: { t: '1 2 3 4 5 null 6', o } })),
+  inputs: [{ key: 't', label: BT_INPUT, value: '1 2 3 4 5 null 6' }, { key: 'o', label: 'order', value: 'pre', short: true }],
+  legend: [['cur', 'current call', 'sq'], ['check', 'child being called', 'sq'], ['visited', 'printed', 'sq'], ['pick', 'top of the call stack', 'sq']],
+  cx: 'Time O(n) · Space O(h) for the call stack',
+  code: `
+void preorder(TreeNode *treePtr){
+   if (treePtr != NULL){                        //#p_base
+      cout << treePtr->item << " ";             //#p_visit
+      preorder(treePtr->leftChildPtr);          //#p_left
+      preorder(treePtr->rightChildPtr);         //#p_right
+   }
+}
+
+void inorder(TreeNode *treePtr){
+   if (treePtr != NULL){                        //#i_base
+      inorder(treePtr->leftChildPtr);           //#i_left
+      cout << treePtr->item << " ";             //#i_visit
+      inorder(treePtr->rightChildPtr);          //#i_right
+   }
+}
+
+void postorder(TreeNode *treePtr){
+   if (treePtr != NULL){                        //#o_base
+      postorder(treePtr->leftChildPtr);         //#o_left
+      postorder(treePtr->rightChildPtr);        //#o_right
+      cout << treePtr->item << " ";             //#o_visit
+   }
+}`,
+  state: s => `calls  = ${callsLine(s.stack)}\noutput = ${s.pr.join(' ')}`,
+  render: s => treeRow(drawTree(s.T, { cls: s.cls, ring: rings(s), ghost: s.ghost, ptrs: s.cur != null ? { treePtr: s.cur } : {} }), framesHTML(s.stack)) +
+    `<div style="margin-top:10px">${rowHTML('output', s.pr, { cell: () => ({ kind: 'visited' }) })}</div>`,
+  build(v) {
+    const T = parseBT(v.t), V = id => T.nodes[id].v;
+    const o = String(v.o).trim().toLowerCase().replace(/order$/, '');
+    if (!['pre', 'in', 'post'].includes(o)) throw new Error('order must be pre, in or post.');
+    const fn = o + 'order', P = { pre: 'p', in: 'i', post: 'o' }[o];
+    const actions = { pre: ['visit', 'left', 'right'], in: ['left', 'visit', 'right'], post: ['left', 'right', 'visit'] }[o];
+    const steps = [], stack = [], out = [], cls = {};
+    const snap = (line, msg, x = {}) => { const st = { line, msg, T, stack: stack.map(f => ({ ...f })), pr: [...out], cls: { ...cls }, ...x }; steps.push(st); return st; };
+    snap(null, `<b>${fn}</b> visits ${{ pre: 'the node <b>before</b> its two subtrees', in: 'the node <b>between</b> its left and right subtrees', post: 'the node <b>after</b> both of its subtrees' }[o]}. The first call is <code>${fn}(root)</code>, where the root is ${V(T.root)}.`);
+    const rec = id => {
+      const val = V(id); stack.push({ id, t: `${fn}(${val})` });
+      actions.forEach((a, k) => {
+        const pre = k === 0 ? `<code>${fn}(${val})</code>: treePtr is not NULL. ` : `Back in <code>${fn}(${val})</code>. `;
+        const lines = k === 0 ? [P + '_base', P + '_' + a] : [P + '_' + a];
+        if (a === 'visit') { out.push(val); cls[id] = 'done'; snap(lines, pre + `Print ${val}.`, { cur: id }); return; }
+        const key = a[0], c = T.nodes[id][key];
+        if (c == null) snap(lines, pre + `<code>treePtr->${PTR[key]}</code> is NULL, so in <code>${fn}(NULL)</code> the <code>if</code> is false and nothing happens.`, { cur: id, ghost: { parent: id, side: key, ring: 'cur' } });
+        else { snap(lines, pre + `Call <code>${fn}(treePtr->${PTR[key]})</code>, which points to ${V(c)}.`, { cur: id, check: c }); rec(c); }
+      });
+      stack.pop();
+    };
+    rec(T.root);
+    snap(null, `Every call has returned. ${fn} printed <code>${out.join(' ')}</code>.`).out = out.join(' ');
+    return steps;
+  }
+},
+// ----------------------------------------------------- Q2
+{
+  id: 'leaves', tab: 'countLeaves', level: 'Easy', title: 'Count the leaves',
+  sig: NODE_DEF + 'int <b>countLeaves</b>(TreeNode *treePtr);',
+  statement: `<p>A <b>leaf</b> is a node with no children: both <code>leftChildPtr</code> and <code>rightChildPtr</code> are NULL. Return how many leaves the tree has.</p>
+  <p>An empty tree has 0 leaves, a leaf counts as 1, and any other node has <b>the leaves on its left + the leaves on its right</b>.</p>`,
+  exHead: ['Call (tree in level order)', 'Returned value'],
+  examples: ['1 2 3 4 5 null 6', '1 2 null 3', '4 2 7 1 3 6 9'].map(t => ({ call: `countLeaves(${t})`, vals: { t } })),
+  inputs: [{ key: 't', label: BT_INPUT, value: '1 2 3 4 5 null 6' }],
+  legend: [['cur', 'current call', 'sq'], ['check', 'child being called', 'sq'], ['visited', 'finished', 'sq'], ['badge', 'value it returned', 'sq'], ['pick', 'top of the call stack', 'sq']],
+  cx: 'Time O(n) · Space O(h) for the call stack',
+  code: `
+int countLeaves(TreeNode *treePtr){
+   if (treePtr == NULL)                         //#base
+      return 0;                                 //#base
+   TreeNode *L = treePtr->leftChildPtr;         //#lr
+   TreeNode *R = treePtr->rightChildPtr;        //#lr
+   if (L == NULL && R == NULL)                  //#leaf
+      return 1;                                 //#leaf
+   return countLeaves(L) + countLeaves(R);      //#rec
+}`,
+  state: lrState, render: lrRender,
+  build: v => traceLR(parseBT(v.t), {
+    fn: 'countLeaves', leafVal: 1, ptrText: k => k === 'l' ? 'L' : 'R',
+    intro: r => `Leaves are the nodes at the bottom, with ∅ in both pointer cells. The first call is <code>countLeaves(root)</code>, where the root is ${r}.`,
+    leafLines: ['base', 'lr', 'leaf'], leftLines: ['base', 'lr', 'leaf', 'rec'], rightLines: ['rec'], retLines: ['rec'], nullLines: ['base'],
+    leafMsg: () => `L and R are both NULL, so this node is a leaf: return 1.`,
+    comb: (a, b) => a + b, retMsg: (v, a, b, r) => `It returns ${a} + ${b} = ${r}.`,
+    outro: r => `The first call has returned: the tree has <b>${r}</b> leaf/leaves.`,
+  })
+},
+// ----------------------------------------------------- Q3
+{
+  id: 'invert', tab: 'invertTree', level: 'Easy', title: 'Mirror (invert) a binary tree',
+  sig: NODE_DEF + 'void <b>invertTree</b>(TreeNode *treePtr);',
+  statement: `<p>Turn the tree into its <b>mirror image</b>: at every node, <code>leftChildPtr</code> and <code>rightChildPtr</code> swap their values (LeetCode 226).</p>
+  <p>Swap the two pointers of the node, then mirror each subtree with a recursive call. No new nodes are created.</p>`,
+  exHead: ['Call (tree in level order)', 'Tree afterwards (level order)'],
+  examples: ['4 2 7 1 3 6 9', '2 1 3', '1 2 null 3'].map(t => ({ call: `invertTree(${t})`, vals: { t } })),
+  inputs: [{ key: 't', label: BT_INPUT, value: '4 2 7 1 3 6 9' }],
+  legend: [['cur', 'current call', 'sq'], ['check', 'child being called', 'sq'], ['visited', 'subtree mirrored', 'sq'], ['bold', 'pointers that were just swapped']],
+  cx: 'Time O(n) · Space O(h) for the call stack',
+  code: `
+void invertTree(TreeNode *treePtr){
+   if (treePtr != NULL){                        //#base
+      TreeNode *temp = treePtr->leftChildPtr;   //#swap
+      treePtr->leftChildPtr = treePtr->rightChildPtr;  //#swap
+      treePtr->rightChildPtr = temp;            //#swap
+      invertTree(treePtr->leftChildPtr);        //#left
+      invertTree(treePtr->rightChildPtr);       //#right
+   }
+}`,
+  state: s => `calls = ${callsLine(s.stack)}\ntree  = ${serialize(s.T)}  (level order)`,
+  render: s => treeRow(drawTree(s.T, { cls: s.cls, ring: rings(s), ghost: s.ghost, bold: s.bold, ptrs: s.cur != null ? { treePtr: s.cur } : {} }), framesHTML(s.stack)),
+  build(v) {
+    const T = parseBT(v.t), V = id => T.nodes[id].v, nm = id => id == null ? 'NULL' : V(id);
+    const steps = [], stack = [], cls = {};
+    const snap = (line, msg, x = {}) => { const st = { line, msg, T: clone(T), stack: stack.map(f => ({ ...f })), cls: { ...cls }, ...x }; steps.push(st); return st; };
+    snap(null, `Look at the tree, then imagine it in a mirror. The first call is <code>invertTree(root)</code>, where the root is ${V(T.root)}.`);
+    const rec = id => {
+      const n = T.nodes[id], val = n.v; stack.push({ id, t: `invertTree(${val})` });
+      const tmp = n.l; n.l = n.r; n.r = tmp;
+      if (n.l == null && n.r == null) {
+        cls[id] = 'done';
+        snap(['base', 'swap', 'left', 'right'], `<code>invertTree(${val})</code>: treePtr is not NULL. Both pointers are NULL, so the swap changes nothing and both recursive calls do nothing.`, { cur: id });
+        stack.pop(); return;
+      }
+      snap(['base', 'swap'], `<code>invertTree(${val})</code>: treePtr is not NULL. Swap its two pointers using <code>temp</code>: <code>leftChildPtr</code> now points to ${nm(n.l)} and <code>rightChildPtr</code> to ${nm(n.r)}.`, { cur: id, bold: [n.l, n.r].filter(x => x != null) });
+      [['l', 'left', ''], ['r', 'right', `Back in <code>invertTree(${val})</code>. `]].forEach(([key, word, pre]) => {
+        const c = n[key];
+        if (c == null) snap(word, pre + `<code>treePtr->${PTR[key]}</code> is NULL, so <code>invertTree(NULL)</code> does nothing.`, { cur: id, ghost: { parent: id, side: key, ring: 'cur' } });
+        else { snap(word, pre + `Call <code>invertTree(treePtr->${PTR[key]})</code>, which now points to ${V(c)}, to mirror that subtree.`, { cur: id, check: c }); rec(c); }
+      });
+      cls[id] = 'done';
+      snap(null, `Back in <code>invertTree(${val})</code>: both subtrees are mirrored, so the whole subtree of ${val} is mirrored and the call ends.`, { cur: id });
+      stack.pop();
+    };
+    rec(T.root);
+    const fin = serialize(T);
+    snap(null, `Every call has returned. The mirrored tree in level order is <code>${fin}</code>.`).out = fin;
+    return steps;
+  }
+},
+// ----------------------------------------------------- Q4
+{
+  id: 'pathsum', tab: 'hasPathSum', level: 'Medium', title: 'Root-to-leaf path with a given sum',
+  sig: NODE_DEF + 'bool <b>hasPathSum</b>(TreeNode *treePtr, int sum);',
+  statement: `<p>Return <code>true</code> if there is a path <b>from the root down to a leaf</b> whose values add up to <code>sum</code> (LeetCode 112). An empty tree has no paths.</p>
+  <p>Each node takes its own value off the sum and asks its children for the rest. At a leaf, the path is good if nothing is left.</p>`,
+  exHead: ['Call (tree in level order, sum)', 'Returned value'],
+  examples: [['5 4 8 11 null 13 6 7 2 null null null 1', 22], ['1 2 3', 5], ['1 2 3', 4]].map(([t, s]) => ({ call: `hasPathSum(${t}, ${s})`, vals: { t, s: String(s) } })),
+  inputs: [{ key: 't', label: BT_INPUT, value: '5 4 8 11 null 13 6 7 2 null null null 1' }, { key: 's', label: 'sum', value: '22', short: true }],
+  legend: [['cur', 'current call', 'sq'], ['check', 'child being called', 'sq'], ['visited', 'finished', 'sq'], ['pick', 'path that adds up', 'sq'], ['badge', 'T / F = what it returned', 'sq']],
+  cx: 'Time O(n) · Space O(h) for the call stack',
+  code: `
+bool hasPathSum(TreeNode *treePtr, int sum){
+   if (treePtr == NULL)                         //#base
+      return false;                             //#base
+   int rest = sum - treePtr->item;              //#rest
+   TreeNode *L = treePtr->leftChildPtr;         //#lr
+   TreeNode *R = treePtr->rightChildPtr;        //#lr
+   if (L == NULL && R == NULL)                  //#leaf
+      return rest == 0;                         //#leaf
+   return hasPathSum(L, rest) || hasPathSum(R, rest);  //#rec
+}`,
+  state: s => s.stack.length ? s.stack.map(f => `${f.t.padEnd(19)} rest = ${f.rest}`).join('\n') : 'call stack is empty',
+  render: s => treeRow(drawTree(s.T, { cls: s.cls, badge: s.badge, ring: rings(s), ghost: s.ghost, ptrs: s.cur != null ? { treePtr: s.cur } : {} }), framesHTML(s.stack)),
+  build(v) {
+    const T = parseBT(v.t), V = id => T.nodes[id].v;
+    const target = parseInt1(v.s, -999, 999, 'sum');
+    const steps = [], stack = [], cls = {}, badge = {};
+    const snap = (line, msg, x = {}) => { const st = { line, msg, T, stack: stack.map(f => ({ ...f })), cls: { ...cls }, badge: { ...badge }, ...x }; steps.push(st); return st; };
+    const finish = (id, r) => { badge[id] = r ? 'T' : 'F'; if (cls[id] !== 'new') cls[id] = 'done'; };
+    snap(null, `Is there a path from the root down to a leaf that adds up to ${target}? The first call is <code>hasPathSum(root, ${target})</code>, where the root is ${V(T.root)}.`);
+    const rec = (id, sum) => {
+      const n = T.nodes[id], val = n.v, rest = sum - val, f = `hasPathSum(${val}, ${sum})`;
+      stack.push({ id, t: f, rest });
+      const head = `<code>${f}</code>: treePtr is not NULL. <code>rest = ${sum} − ${val} = ${rest}</code>. `;
+      if (n.l == null && n.r == null) {
+        const r = rest === 0;
+        if (r) stack.forEach(fr => cls[fr.id] = 'new');
+        finish(id, r);
+        snap(['base', 'rest', 'lr', 'leaf'], head + `${val} is a leaf, so the path ends here: return <code>rest == 0</code>, which is <b>${r}</b>.${r ? ' This path adds up to the sum!' : ''}`, { cur: id });
+        stack.pop(); return r;
+      }
+      const side = (key, pre, lines) => {
+        const c = n[key], ptr = key === 'l' ? 'L' : 'R', word = key === 'l' ? 'left' : 'right';
+        if (c == null) { snap(lines.concat('base'), pre + `<code>${ptr}</code> is NULL, so <code>hasPathSum(NULL, ${rest})</code> returns false: there is no path that way.`, { cur: id, ghost: { parent: id, side: key, ring: 'cur' } }); return false; }
+        snap(lines, pre + `Call <code>hasPathSum(${ptr}, ${rest})</code>: can the ${word} subtree (root ${V(c)}) make up the remaining ${rest}?`, { cur: id, check: c });
+        return rec(c, rest);
+      };
+      const a = side('l', head + `${val} is not a leaf. Try the left side first: `, ['base', 'rest', 'lr', 'leaf', 'rec']);
+      if (a) {
+        finish(id, true);
+        snap('rec', `Back in <code>${f}</code>: the left call returned true. Because of <code>||</code>, the right call is skipped: return true.`, { cur: id });
+        stack.pop(); return true;
+      }
+      const b = side('r', `Back in <code>${f}</code>: the left call returned false. Now try the right side: `, ['rec']);
+      finish(id, b);
+      snap('rec', `Back in <code>${f}</code>: the right call returned ${b}, so <code>false || ${b}</code> = ${b} is returned.`, { cur: id });
+      stack.pop(); return b;
+    };
+    const r = rec(T.root, target);
+    snap(null, r ? `The first call returned <b>true</b>: the blue path adds up to ${target}.` : `The first call returned <b>false</b>: no root-to-leaf path adds up to ${target}.`).out = String(r);
+    return steps;
+  }
+}
+];
+
+// =====================================================================
+// BINARY SEARCH TREE
+// =====================================================================
+const BS = [
+// ----------------------------------------------------- Q1
+{
+  id: 'search', tab: 'search', level: 'Classic', title: 'Search for a value',
+  sig: NODE_DEF + 'bool <b>search</b>(TreeNode *root, TreeItemType target);',
+  statement: `<p>Return <code>true</code> if <code>target</code> is in the binary search tree. Use a loop, not recursion.</p>
+  <p>At each node there are only three cases: it is the target, the target is <b>smaller</b> (so it can only be on the left), or it is <b>bigger</b> (so it can only be on the right). A whole subtree is skipped at every step.</p>`,
+  exHead: ['Call (keys, target)', 'Returned value'],
+  examples: [['50 30 70 20 40 60 80', 40], ['50 30 70 20 40 60 80', 65], ['8 3 10 1 6 14 4 7', 7]].map(([k, t]) => ({ call: `keys ${k}, target ${t}`, vals: { k, x: String(t) } })),
+  inputs: [{ key: 'k', label: BST_INPUT, value: '50 30 70 20 40 60 80' }, { key: 'x', label: 'target', value: '40', short: true }],
+  legend: [['cur', 'cur', 'sq'], ['visited', 'compared', 'sq'], ['dim', 'skipped', 'sq'], ['pick', 'found', 'sq']],
+  cx: 'Time O(h): O(log n) if the tree is balanced, O(n) if it is a long chain · Space O(1)',
+  code: `
+bool search(TreeNode *root, TreeItemType target){
+   TreeNode *cur = root;                        //#init
+   while (cur != NULL){                         //#loop
+      if (target == cur->item)                  //#eq
+         return true;                           //#eq
+      else if (target < cur->item)              //#lt
+         cur = cur->leftChildPtr;               //#lt
+      else                                      //#gt
+         cur = cur->rightChildPtr;              //#gt
+   }
+   return false;                                //#ret
+}`,
+  state: s => `target   = ${s.t}\ncur      = ${s.cur == null ? (s.ghost ? 'NULL' : '-') : s.T.nodes[s.cur].v}\ncompared = ${s.path.join(', ') || '-'}`,
+  render: s => treeRow(drawTree(s.T, { cls: s.cls, ring: rings(s), ghost: s.ghost, ptrs: s.ghost ? { 'cur = NULL': 'ghost' } : s.cur != null ? { cur: s.cur } : {} })),
+  build(v) {
+    const { T } = parseBSTKeys(v.k), V = id => T.nodes[id].v;
+    const t = parseInt1(v.x, -99, 99, 'target');
+    const steps = [], cls = {}, path = []; let cur = null;
+    const snap = (line, msg, x = {}) => { const st = { line, msg, T, t, cls: { ...cls }, path: [...path], cur, ...x }; steps.push(st); return st; };
+    snap(null, `Look for ${t}. In a BST, smaller values are always on the left and bigger values on the right (the nodes are drawn in sorted order).`);
+    cur = T.root;
+    snap('init', `<code>cur</code> starts at the root, ${V(cur)}.`);
+    for (;;) {
+      const val = V(cur); path.push(val);
+      if (t === val) { cls[cur] = 'new'; snap(['loop', 'eq'], `<code>cur</code> is ${val}, not NULL. <code>target == ${val}</code>: found it, return <code>true</code>.`).out = 'true'; break; }
+      const goLeft = t < val, side = goLeft ? 'l' : 'r', word = goLeft ? 'left' : 'right', other = T.nodes[cur][goLeft ? 'r' : 'l'];
+      subtree(T, other).forEach(i => cls[i] = 'del'); cls[cur] = 'done';
+      snap(goLeft ? ['loop', 'eq', 'lt'] : ['loop', 'eq', 'lt', 'gt'], `<code>cur</code> is ${val}, not NULL. ${t} ≠ ${val}, and ${goLeft ? `${t} &lt; ${val}` : `${t} &gt; ${val}`}, so ${t} can only be in the <b>${word}</b> subtree. ${other == null ? 'The other side is empty anyway.' : `The ${goLeft ? 'right' : 'left'} subtree is skipped without looking at it.`}`, { cur });
+      const nx = T.nodes[cur][side];
+      if (nx == null) {
+        const g = { parent: cur, side, ring: 'cur' }; cur = null;
+        snap(goLeft ? 'lt' : 'gt', `<code>cur = cur->${PTR[side]}</code>, which is NULL.`, { ghost: g });
+        snap(['loop', 'ret'], `<code>cur</code> is NULL, so the loop ends. ${t} would have to be right here, but there is no node: return <code>false</code>.`, { ghost: g }).out = 'false';
+        break;
+      }
+      cur = nx;
+      snap(goLeft ? 'lt' : 'gt', `<code>cur = cur->${PTR[side]}</code>, so <code>cur</code> moves to ${V(cur)}.`);
+    }
+    return steps;
+  }
+},
+// ----------------------------------------------------- Q2
+{
+  id: 'insert', tab: 'insert', level: 'Easy', title: 'Insert a value',
+  sig: NODE_DEF + 'TreeNode *<b>insert</b>(TreeNode *root, TreeItemType x);',
+  statement: `<p>Insert <code>x</code> into the binary search tree and return the root. <code>x</code> is not in the tree yet. A new value is always added as a <b>new leaf</b>.</p>
+  <p>Walk down as in <b>search</b>. When the pointer you need to follow is NULL, that is where the new node belongs.</p>`,
+  exHead: ['Call (keys, x)', 'Where x goes'],
+  examples: [['50 30 70 20 40 60 80', 45], ['8 3 10 1 6 14', 12], ['', 5]].map(([k, x]) => ({ call: `keys ${k || '(empty)'}, x = ${x}`, vals: { k, x: String(x) } })),
+  inputs: [{ key: 'k', label: BST_INPUT, value: '50 30 70 20 40 60 80' }, { key: 'x', label: 'x', value: '45', short: true }],
+  legend: [['cur', 'cur', 'sq'], ['visited', 'passed on the way down', 'sq'], ['check', 'NULL pointer that gets the new node', 'sq'], ['pick', 'new node', 'sq'], ['bold', 'pointer just set']],
+  cx: 'Time O(h): O(log n) if balanced, O(n) worst case · Space O(1)',
+  code: `
+TreeNode *insert(TreeNode *root, TreeItemType x){
+   TreeNode *newNode = new TreeNode;            //#new
+   newNode->item = x;                           //#new
+   newNode->leftChildPtr = NULL;                //#new
+   newNode->rightChildPtr = NULL;               //#new
+   if (root == NULL)                            //#empty
+      return newNode;                           //#empty
+   TreeNode *cur = root;                        //#init
+   while (true){
+      if (x < cur->item){                       //#lt
+         if (cur->leftChildPtr == NULL){        //#lchk
+            cur->leftChildPtr = newNode;        //#llink
+            return root;                        //#llink
+         }
+         cur = cur->leftChildPtr;               //#lmove
+      }
+      else{                                     //#gt
+         if (cur->rightChildPtr == NULL){       //#rchk
+            cur->rightChildPtr = newNode;       //#rlink
+            return root;                        //#rlink
+         }
+         cur = cur->rightChildPtr;              //#rmove
+      }
+   }
+}`,
+  state: s => `x   = ${s.x}\ncur = ${s.cur == null ? '-' : s.T.nodes[s.cur].v}\ntree (level order) = ${s.T.root == null ? 'empty' : serialize(s.T)}`,
+  render(s) {
+    const nn = s.nn ? `<div class="pile-w"><svg viewBox="0 0 90 62" width="90" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="6" width="76" height="50" rx="4" fill="${C.pick}" stroke="${C.fg}" stroke-width="2"/><line x1="7" y1="31" x2="83" y2="31" stroke="${C.fg}" stroke-width="1.5"/><line x1="45" y1="31" x2="45" y2="56" stroke="${C.fg}" stroke-width="1.5"/><text x="45" y="24" text-anchor="middle" font-family="${SANS}" font-size="15" font-weight="700" fill="${C.fg}">${s.x}</text><text x="26" y="49" text-anchor="middle" font-family="${MONO}" font-size="13" fill="${C.muted}">∅</text><text x="64" y="49" text-anchor="middle" font-family="${MONO}" font-size="13" fill="${C.muted}">∅</text></svg><div class="name">newNode</div></div>` : '';
+    return treeRow(drawTree(s.T, { cls: s.cls, ring: rings(s), ghost: s.ghost, bold: s.bold, ptrs: s.cur != null ? { cur: s.cur } : {} }), nn);
+  },
+  build(v) {
+    const { keys, T } = parseBSTKeys(v.k, { min: 0, max: 8 }), V = id => T.nodes[id].v;
+    const x = parseInt1(v.x, -99, 99, 'x');
+    if (keys.includes(x)) throw new Error(`${x} is already in the tree. Choose a new value.`);
+    const steps = [], cls = {}, nid = keys.length; let cur = null;
+    const snap = (line, msg, o = {}) => { const st = { line, msg, T: clone(T), x, cls: { ...cls }, cur, ...o }; steps.push(st); return st; };
+    snap('new', `A new node for ${x} is created. Both of its pointers are set to NULL, so it will be a leaf.`, { nn: true });
+    if (T.root == null) {
+      T.nodes[nid] = { v: x, l: null, r: null }; T.root = nid; cls[nid] = 'new';
+      snap('empty', `<code>root</code> is NULL (the tree is empty), so the new node becomes the root: <code>return newNode</code>.`).out = `${x} becomes the root`;
+      return steps;
+    }
+    cur = T.root;
+    snap(['empty', 'init'], `The tree is not empty. <code>cur</code> starts at the root, ${V(cur)}.`, { nn: true });
+    for (;;) {
+      const val = V(cur), goLeft = x < val, side = goLeft ? 'l' : 'r', word = goLeft ? 'left' : 'right', nx = T.nodes[cur][side];
+      const why = `${x} ${goLeft ? '&lt;' : '&gt;'} ${val}, so ${x} belongs in the <b>${word}</b> subtree of ${val}.`;
+      if (nx != null) {
+        snap(goLeft ? ['lt', 'lchk'] : ['gt', 'rchk'], `${why} <code>cur->${PTR[side]}</code> points to ${V(nx)}, not NULL, so keep going down.`, { nn: true });
+        cls[cur] = 'done'; cur = nx;
+        snap(goLeft ? 'lmove' : 'rmove', `<code>cur = cur->${PTR[side]}</code>, so <code>cur</code> moves to ${V(cur)}.`, { nn: true });
+      } else {
+        snap(goLeft ? ['lt', 'lchk'] : ['gt', 'rchk'], `${why} <code>cur->${PTR[side]}</code> is NULL: this is where the new node goes.`, { nn: true, ghost: { parent: cur, side, ring: 'check' } });
+        T.nodes[nid] = { v: x, l: null, r: null }; T.nodes[cur][side] = nid; cls[nid] = 'new'; cls[cur] = 'done';
+        snap(goLeft ? 'llink' : 'rlink', `<code>cur->${PTR[side]} = newNode</code> links ${x} into the tree as the ${word} child of ${val}. The root did not change, so <code>return root</code>.`, { bold: [nid] }).out = `${word} child of ${val}`;
+        break;
+      }
+    }
+    return steps;
+  }
+},
+// ----------------------------------------------------- Q3
+{
+  id: 'lca', tab: 'lowestCommonAncestor', level: 'Easy', title: 'Lowest common ancestor in a BST',
+  sig: NODE_DEF + 'TreeNode *<b>lowestCommonAncestor</b>(TreeNode *root, TreeItemType p, TreeItemType q);',
+  statement: `<p>The values <code>p</code> and <code>q</code> are both in the tree. Return the <b>lowest common ancestor</b>: the deepest node that has both of them in its subtree. A node counts as an ancestor of itself.</p>
+  <p>Start at the root. If <code>p</code> and <code>q</code> are both smaller, go left. If both are bigger, go right. As soon as they are on <b>different sides</b> (or one of them is the current node), you have found it.</p>`,
+  exHead: ['Call (keys, p, q)', 'Returned node'],
+  examples: [[20, 40], [20, 80], [60, 70]].map(([p, q]) => ({ call: `keys 50 30 70 20 40 60 80, p = ${p}, q = ${q}`, vals: { k: '50 30 70 20 40 60 80', p: String(p), q: String(q) } })),
+  inputs: [{ key: 'k', label: BST_INPUT, value: '50 30 70 20 40 60 80' }, { key: 'p', label: 'p', value: '20', short: true }, { key: 'q', label: 'q', value: '40', short: true }],
+  legend: [['cur', 'cur', 'sq'], ['check', 'p and q', 'sq'], ['visited', 'passed', 'sq'], ['dim', 'skipped', 'sq'], ['pick', 'answer', 'sq']],
+  cx: 'Time O(h) · Space O(1)',
+  code: `
+TreeNode *lowestCommonAncestor(TreeNode *root,
+                               TreeItemType p, TreeItemType q){
+   TreeNode *cur = root;                        //#init
+   while (cur != NULL){                         //#loop
+      if (p < cur->item && q < cur->item)       //#left
+         cur = cur->leftChildPtr;               //#left
+      else if (p > cur->item && q > cur->item)  //#right
+         cur = cur->rightChildPtr;              //#right
+      else                                      //#found
+         return cur;                            //#found
+   }
+   return NULL;                                 //#ret
+}`,
+  state: s => `p   = ${s.p}\nq   = ${s.q}\ncur = ${s.cur == null ? '-' : s.T.nodes[s.cur].v}`,
+  render(s) {
+    const ring = { [s.pid]: 'check', [s.qid]: 'check' }; if (s.cur != null) ring[s.cur] = 'cur';
+    const ptrs = { p: s.pid, q: s.qid }; if (s.cur != null) ptrs.cur = s.cur;
+    return treeRow(drawTree(s.T, { cls: s.cls, ring, ptrs }));
+  },
+  build(v) {
+    const { keys, T } = parseBSTKeys(v.k), V = id => T.nodes[id].v;
+    const p = parseInt1(v.p, -99, 99, 'p'), q = parseInt1(v.q, -99, 99, 'q');
+    if (!keys.includes(p) || !keys.includes(q)) throw new Error('p and q must both be keys in the tree.');
+    if (p === q) throw new Error('Choose two different values for p and q.');
+    const pid = keys.indexOf(p), qid = keys.indexOf(q);
+    const steps = [], cls = {}; let cur = null;
+    const snap = (line, msg, o = {}) => { const st = { line, msg, T, p, q, pid, qid, cls: { ...cls }, cur, ...o }; steps.push(st); return st; };
+    snap(null, `Find the lowest node that has both ${p} and ${q} below it (or is one of them).`);
+    cur = T.root;
+    snap('init', `<code>cur</code> starts at the root, ${V(cur)}. The root is an ancestor of every node, but maybe not the lowest one.`);
+    for (;;) {
+      const val = V(cur);
+      if (p < val && q < val) {
+        subtree(T, T.nodes[cur].r).forEach(i => cls[i] = 'del'); cls[cur] = 'done';
+        snap(['loop', 'left'], `<code>cur</code> is ${val}. Both ${p} and ${q} are smaller than ${val}, so both are in the left subtree. A lower common ancestor exists there.`);
+        cur = T.nodes[cur].l; snap('left', `<code>cur = cur->leftChildPtr</code>, so <code>cur</code> moves to ${V(cur)}.`);
+      } else if (p > val && q > val) {
+        subtree(T, T.nodes[cur].l).forEach(i => cls[i] = 'del'); cls[cur] = 'done';
+        snap(['loop', 'left', 'right'], `<code>cur</code> is ${val}. Both ${p} and ${q} are bigger than ${val}, so both are in the right subtree. A lower common ancestor exists there.`);
+        cur = T.nodes[cur].r; snap('right', `<code>cur = cur->rightChildPtr</code>, so <code>cur</code> moves to ${V(cur)}.`);
+      } else {
+        cls[cur] = 'new';
+        const why = (p === val || q === val) ? `${val} is one of the two nodes, and the other one is in its subtree.` : `${Math.min(p, q)} &lt; ${val} &lt; ${Math.max(p, q)}: the two nodes are on different sides of ${val}, so going down either way would lose one of them.`;
+        snap(['loop', 'left', 'right', 'found'], `<code>cur</code> is ${val}. ${why} So ${val} is the lowest common ancestor: <code>return cur</code>.`).out = String(val);
+        break;
+      }
+    }
+    return steps;
+  }
+},
+// ----------------------------------------------------- Q4
+{
+  id: 'valid', tab: 'isBST', level: 'Medium', title: 'Is this binary tree a BST?',
+  sig: NODE_DEF + 'bool <b>isBST</b>(TreeNode *root);',
+  statement: `<p>Return <code>true</code> if the binary tree is a binary search tree (LeetCode 98): every value in a node's left subtree is <b>smaller</b> and every value in its right subtree is <b>bigger</b>.</p>
+  <p>Checking only each parent with its two children is <b>not enough</b>: try the second example. Instead, every call gets the range (<code>low</code>, <code>high</code>) its value must lie in. Going left, the node's value becomes the new <code>high</code>; going right, it becomes the new <code>low</code>. The first call has no limits (INT_MIN, INT_MAX, shown as −∞ and ∞).</p>
+  <p>Here the tree is typed in level order, because it may not be a BST.</p>`,
+  exHead: ['Call (tree in level order)', 'Returned value'],
+  examples: ['50 30 70 20 40 60 80', '50 30 70 20 60 55 80', '8 3 10 1 6 null 14'].map(t => ({ call: `isBST(${t})`, vals: { t } })),
+  inputs: [{ key: 't', label: BT_INPUT, value: '50 30 70 20 60 55 80' }],
+  legend: [['cur', 'current call', 'sq'], ['check', 'child being called', 'sq'], ['visited', 'checked', 'sq'], ['dim', 'out of its range', 'sq'], ['badge', 'T / F = what it returned', 'sq']],
+  cx: 'Time O(n) · Space O(h) for the call stack',
+  code: `
+bool isBST(TreeNode *treePtr, int low, int high){
+   if (treePtr == NULL)                                 //#base
+      return true;                                      //#base
+   if (treePtr->item <= low || treePtr->item >= high)   //#bad
+      return false;                                     //#bad
+   return isBST(treePtr->leftChildPtr, low, treePtr->item)     //#rec
+       && isBST(treePtr->rightChildPtr, treePtr->item, high);  //#rec
+}
+
+bool isBST(TreeNode *root){
+   return isBST(root, INT_MIN, INT_MAX);                //#top
+}`,
+  state: s => s.stack.length ? s.stack.map(f => `${f.t.padEnd(18)} ${f.lo} < item < ${f.hi} ?`).join('\n') : 'call stack is empty',
+  render: s => treeRow(drawTree(s.T, { cls: s.cls, badge: s.badge, ring: rings(s), ghost: s.ghost, ptrs: s.cur != null ? { treePtr: s.cur } : {} }), framesHTML(s.stack)),
+  build(v) {
+    const T = parseBT(v.t), V = id => T.nodes[id].v;
+    const fm = (x, neg) => x == null ? (neg ? '−∞' : '∞') : String(x);
+    const steps = [], stack = [], cls = {}, badge = {};
+    const snap = (line, msg, x = {}) => { const st = { line, msg, T, stack: stack.map(f => ({ ...f })), cls: { ...cls }, badge: { ...badge }, ...x }; steps.push(st); return st; };
+    snap('top', `<code>isBST(root)</code> starts the check with no limits: <code>isBST(root, INT_MIN, INT_MAX)</code>. The root is ${V(T.root)}.`);
+    const rec = (id, lo, hi) => {
+      const n = T.nodes[id], val = n.v, L = fm(lo, true), H = fm(hi, false), f = `isBST(${val}, ${L}, ${H})`;
+      stack.push({ id, t: f, lo: L, hi: H });
+      const head = `<code>${f}</code>: treePtr is not NULL. `;
+      if ((lo != null && val <= lo) || (hi != null && val >= hi)) {
+        badge[id] = 'F'; cls[id] = 'del';
+        const why = lo != null && val <= lo ? `${val} ≤ ${lo}` : `${val} ≥ ${hi}`;
+        snap(['base', 'bad'], head + `${val} must be between ${L} and ${H}, but ${why}. ${val} is on the wrong side of an ancestor: return <b>false</b>.`, { cur: id });
+        stack.pop(); return false;
+      }
+      const ok = `${L} &lt; ${val} &lt; ${H}, so ${val} is inside its range. `;
+      if (n.l == null && n.r == null) {
+        badge[id] = 'T'; cls[id] = 'done';
+        snap(['base', 'bad', 'rec'], head + ok + `Both pointers are NULL, so both calls return true: return true.`, { cur: id });
+        stack.pop(); return true;
+      }
+      const side = (key, pre, lines, nlo, nhi) => {
+        const c = n[key], word = key === 'l' ? 'left' : 'right';
+        if (c == null) { snap(lines.concat('base'), pre + `<code>treePtr->${PTR[key]}</code> is NULL, and an empty tree is a BST: that call returns true.`, { cur: id, ghost: { parent: id, side: key, ring: 'cur' } }); return true; }
+        snap(lines, pre + `Check the ${word} subtree (root ${V(c)}): every value there must be between ${fm(nlo, true)} and ${fm(nhi, false)}.`, { cur: id, check: c });
+        return rec(c, nlo, nhi);
+      };
+      const a = side('l', head + ok, ['base', 'bad', 'rec'], lo, val);
+      if (!a) {
+        badge[id] = 'F'; cls[id] = 'done';
+        snap('rec', `Back in <code>${f}</code>: the left call returned false. Because of <code>&amp;&amp;</code>, the right call is skipped: return false.`, { cur: id });
+        stack.pop(); return false;
+      }
+      const b = side('r', `Back in <code>${f}</code>: the left subtree is fine. `, ['rec'], val, hi);
+      badge[id] = b ? 'T' : 'F'; cls[id] = 'done';
+      snap('rec', `Back in <code>${f}</code>: the right call returned ${b}, so <code>true &amp;&amp; ${b}</code> = ${b} is returned.`, { cur: id });
+      stack.pop(); return b;
+    };
+    const r = rec(T.root, null, null);
+    snap('top', r ? `Every value is inside its range: <code>isBST</code> returns <b>true</b>.` : `A value was outside its range: <code>isBST</code> returns <b>false</b>. The tree is a binary tree, but not a binary search tree.`).out = String(r);
+    return steps;
+  }
+}
+];
+
+initPage([
+  { key: 'tree', name: 'Tree', problems: GT, intro: 'Every node is a <code>TreeNode</code>: <code>item</code> on top, and below it the <code>leftChildPtr</code> and <code>rightChildPtr</code> pointers (∅ = NULL). The <b>root</b> has no parent, a <b>leaf</b> has no children, and the root is on <b>level 1</b>. Enter trees in level order: <code>1 2 3 null 4</code>.' },
+  { key: 'binary-tree', name: 'Binary tree', problems: BT, intro: 'In a binary tree every node has at most two children: the one <code>leftChildPtr</code> points to and the one <code>rightChildPtr</code> points to. Enter trees in level order, using <code>null</code> for a missing child.' },
+  { key: 'bst', name: 'Binary search tree', problems: BS, intro: 'In a binary search tree, every value in the <b>left</b> subtree of a node is smaller and every value in the <b>right</b> subtree is bigger, so the nodes are drawn in sorted order from left to right. Enter the keys in the order they are inserted.' },
+]);
+
+</script>
+</body>
+</html>

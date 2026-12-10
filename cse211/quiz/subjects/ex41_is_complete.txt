@@ -1,0 +1,52 @@
+Assignment name  : ex41_is_complete
+Expected file    : rendu/ex41_is_complete.cpp
+Level            : 9 (trees)
+--------------------------------------------------------------------------------
+
+A pointer-based binary tree is given in include/tree.h (the same TreeNode
+as the slides and the tree examples). Start your file with:
+
+    #include "../include/tree.h"
+
+    struct TreeNode {
+        int item;
+        TreeNode *leftChildPtr;
+        TreeNode *rightChildPtr;
+    };
+
+Provided in tree.h (call them, do not write your own with the same name):
+countNodes, height (empty 0, one node 1), search, insert (BST), isBST,
+newTreeNode, destroyTree. Queue<TreeNode*> comes from tqueue.h
+(enqueue, dequeue(x), getFront(x), isEmpty, size). No <algorithm>: write
+a > b ? a : b instead of max.
+
+Trees in the examples ("level order" with # for a missing child):
+
+  A:        1                S (BST, inserted 50 30 70 20 40 60 80 35 45 65):
+          /   \                            50
+         2     3                        /      \
+        / \     \                     30        70
+       4   5     6                   /  \      /  \
+                                   20    40   60   80
+  A = 1 2 3 4 5 # 6                     /  \    \
+                                       35  45    65
+  S = 50 30 70 20 40 60 80 # # 35 45 # 65
+
+Write this function:
+
+    bool isComplete(TreeNode *root);
+
+Slides: a complete binary tree of height h is full down to level h-1, and
+level h is filled in from LEFT TO RIGHT with no gaps. A full tree is also
+complete. The empty tree is complete.
+
+- Level order with a Queue<TreeNode*>, and enqueue the children even when
+  they are NULL.
+- Once a NULL comes out of the queue, every pointer after it must also be
+  NULL. A real node after a NULL is a gap.
+
+Examples:
+    1 2 3 4 5 6 7     -> true       A = 1 2 3 4 5 # 6 -> false (gap before 6)
+    1 2 3 4 5 6       -> true       1 2 3 # 4          -> false
+    1 2 3 4           -> true       1 2 # 3            -> false
+    empty             -> true       1 # 2              -> false

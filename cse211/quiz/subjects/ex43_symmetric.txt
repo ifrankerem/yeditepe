@@ -1,0 +1,57 @@
+Assignment name  : ex43_symmetric
+Expected file    : rendu/ex43_symmetric.cpp
+Level            : 9b (binary trees)
+--------------------------------------------------------------------------------
+
+A pointer-based binary tree is given in include/tree.h (the same TreeNode
+as the slides and the tree examples). Start your file with:
+
+    #include "../include/tree.h"
+
+    struct TreeNode {
+        int item;
+        TreeNode *leftChildPtr;
+        TreeNode *rightChildPtr;
+    };
+
+Provided in tree.h (call them, do not write your own with the same name):
+countNodes, height (empty 0, one node 1), search, insert (BST), isBST,
+newTreeNode, destroyTree. Queue<TreeNode*> comes from tqueue.h
+(enqueue, dequeue(x), getFront(x), isEmpty, size). No <algorithm>: write
+a > b ? a : b instead of max.
+
+Trees in the examples ("level order" with # for a missing child):
+
+  A:        1                S (BST, inserted 50 30 70 20 40 60 80 35 45 65):
+          /   \                            50
+         2     3                        /      \
+        / \     \                     30        70
+       4   5     6                   /  \      /  \
+                                   20    40   60   80
+  A = 1 2 3 4 5 # 6                     /  \    \
+                                       35  45    65
+  S = 50 30 70 20 40 60 80 # # 35 45 # 65
+
+Write this function:
+
+    bool isSymmetric(TreeNode *root);
+
+Return true if the tree is the mirror image of itself (fold it down the
+middle and the two halves match). The empty tree is symmetric.
+
+- Write a helper isMirror(TreeNode *a, TreeNode *b): a and b are mirrors if
+  their items are equal, a's LEFT is the mirror of b's RIGHT, and a's RIGHT is
+  the mirror of b's LEFT.
+- The tree is symmetric if its two subtrees are mirrors of each other.
+
+        1                    1                    1
+      /   \                /   \                /   \
+     2     2              2     2              2     2
+    / \   / \              \     \            / \   / \
+   3   4 4   3              3     3          3   4 3   4
+     true                   false              false
+
+Examples:
+    1 2 2 3 4 4 3  -> true          1 2 3   -> false
+    1 2 2 # 3 # 3  -> false         one node -> true
+    1 2 2 3 4 3 4  -> false (same shape, items not mirrored)
